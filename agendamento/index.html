@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstração · Agendamento de ensaios</title>
+<meta name="claude:search" content="Demonstração interativa, com dados fictícios, de sistemas de agendamento para fotógrafas: formulário de Ensaios de Natal com horários, pacotes e sinal, painel da fotógrafa para confirmar pagamentos, e painel de ensaios escolares com controle de formatura e desistências. Visual vermelho natalino e verde-oliva, como um app de agenda feito sob medida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: prático e caloroso, como um app sob medida de fotógrafa
+   IDEA: o mesmo sistema visto pelos dois lados: o cliente que agenda e a fotógrafa que organiza
+   PICTURE: o formulário vermelho de Natal com faixa xadrez, o painel com cartões de agendamento, e o painel escolar em oliva
+   COLOUR and TYPE: vermelho #8e1418, creme #fbf3e8, verde #1e5a3a, ouro #b8893a; oliva #3e4a33 no escolar; Cormorant Garamond + Inter
+   LAYOUT: barra da Origem no topo, três abas, uma coluna larga de cartões */
+:root{color-scheme:light;--red:#8e1418;--red2:#5b0c10;--cream:#fbf3e8;--paper:#fffaf3;--ink:#2a1d17;--mute:#6f6158;--green:#1e5a3a;--gold:#b8893a;--line:#eadfce;--olive:#3e4a33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.demo{background:#2B1A12;color:#FBF7F1;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.demo svg{width:28px;height:28px;flex:none}
+.demo b{font:600 18px 'Cormorant Garamond',serif}
+.demo span{opacity:.85}
+.demo a{margin-left:auto;color:#D2AB5C;font-weight:600;text-decoration:none}
+.tabs{display:flex;gap:6px;padding:12px max(4vw,14px);background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<div class="demo"><svg viewBox="2 2 60 60" aria-hidden="true"><path d="M32 56C12 42 5 29 11 18 17 8 29 9 32 21 35 9 47 8 53 18 59 29 52 42 32 56Z" fill="none" stroke="#FBF7F1" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 21C31 30 22 31 21 25 20 20 25 18 27 21M32 21C33 30 42 31 43 25 44 20 39 18 37 21" fill="none" stroke="#FBF7F1" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="41" r="4" fill="#D2AB5C"/></svg><b>Origem</b><span>Demonstração com dados fictícios. Nada aqui agenda de verdade.</span><a href="https://instagram.com/origem.porvaleria" target="_blank" rel="noopener">@origem.porvaleria</a></div>
+<nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="form">1 · Formulário do cliente</button><button role="tab" aria-selected="false" data-t="painel">2 · Painel da fotógrafa</button><button role="tab" aria-selected="false" data-t="escola">3 · Escolar e formatura</button></nav>
+
+<style>
+.hero{background:radial-gradient(circle at 50% 0,#b0181e,var(--red) 55%,#6d0f13);color:#fbe9d0;text-align:center;padding:38px 20px 46px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--green) 0 14px,#e9d3b0 14px 28px)}
+.hero .studio{font:500 30px/1 'Cormorant Garamond',serif;letter-spacing:.02em}
+.hero .studio small{display:block;font:500 11px Inter;letter-spacing:.3em;margin-top:6px;opacity:.85}
+.hero h1{font-size:clamp(34px,7vw,46px);color:#fff;margin-top:18px;font-weight:500}
+.hero p{margin:6px 0 0;font-weight:600;font-size:14px;color:#f3cfa1}
+.col{max-width:620px;margin:-6px auto 0;padding:0 14px 50px;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.card h2{display:flex;align-items:center;gap:10px;font-size:26px;color:var(--red);margin-bottom:12px}
+.card h2 i{font:700 14px Inter;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.scroller{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day,.slot{flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;min-height:56px;text-align:center;cursor:pointer;line-height:1.2}
+.day b,.slot b{display:block;font-size:16px}.day small,.slot small{font-size:12px;color:var(--green);font-weight:600}
+.day[aria-pressed=true],.slot[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}.day[aria-pressed=true] small,.slot[aria-pressed=true] small{color:#fbe0c0}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lab{display:grid;gap:6px;font-weight:600;font-size:14px;margin-top:12px}
+.lab input,.lab select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-size:16px;font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.info{background:#fde9d6;border-radius:12px;padding:12px 14px;font-size:14px;color:#5a3a26}
+.pk{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin-top:10px;cursor:pointer}
+.pk input{margin-top:6px;accent-color:var(--red);width:18px;height:18px}
+.pk b{font:600 22px/1.1 'Cormorant Garamond',serif;color:var(--red)}.pk .pr{margin-left:auto;font:600 22px 'Cormorant Garamond',serif;color:var(--red);white-space:nowrap}
+.pk span{display:block;font-size:13px;color:var(--mute)}.pk em{font-style:normal;font-weight:700;color:var(--green);font-size:13px}
+.dark{background:var(--red2);color:#fbe9d0;border-radius:12px;padding:14px;font-size:14px;margin-top:12px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pay label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:46px;padding:0 12px;font-weight:600;cursor:pointer}
+.pay input{accent-color:var(--red)}
+.send{width:100%;min-height:54px;margin-top:18px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.err{color:#9b1c1c;font-size:14px;margin:10px 0 0;min-height:1.2em}
+.ok{text-align:center;padding:30px 20px}.ok h2{justify-content:center;color:var(--green);font-size:30px}
+@media(max-width:520px){.two,.three,.pay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="t-form">
+ <header class="hero"><div class="studio">Ateliê Luz<small>FOTOGRAFIA · ESTÚDIO FICTÍCIO</small></div><h1>Ensaios de Natal</h1><p>06 a 20 de dezembro · ensaios de 40 minutos</p></header>
+ <div class="col">
+  <form id="f" novalidate>
+   <div class="card"><h2><i>1</i>Data e horário</h2><div class="scroller" id="days"></div><div class="slots" id="slots"></div></div>
+   <div class="card"><h2><i>2</i>Seus dados</h2>
+    <label class="lab">Nome completo do responsável<input id="fN" autocomplete="off" placeholder="Ex.: Joana Souza"></label>
+    <div class="two"><label class="lab">WhatsApp com DDD<input id="fW" inputmode="tel" placeholder="(00) 00000-0000"></label><label class="lab">E-mail<input id="fE" type="email" placeholder="voce@email.com"></label></div></div>
+   <div class="card"><h2><i>3</i>Participantes</h2><div class="info">O ensaio inclui até 6 pessoas, entre familiares ou quem você escolher.</div>
+    <div class="three"><label class="lab">Total<input id="fT" type="number" min="1" max="6" value="3"></label><label class="lab">Adultos<input id="fA" type="number" min="0" max="6" value="2"></label><label class="lab">Crianças<input id="fC" type="number" min="0" max="6" value="1"></label></div></div>
+   <div class="card"><h2><i>4</i>Pacote e sinal</h2>
+    <label class="pk"><input type="radio" name="pk" value="Natal Digital" checked><div style="flex:1"><div style="display:flex;gap:8px"><b>Natal Digital</b><span class="pr">R$ 250</span></div><span>Ensaio de 40 min · cenário de Natal · fotos digitais editadas · galeria on-line</span><em>Sinal: R$ 80</em></div></label>
+    <label class="pk"><input type="radio" name="pk" value="Natal com Álbum"><div style="flex:1"><div style="display:flex;gap:8px"><b>Natal com Álbum</b><span class="pr">R$ 550</span></div><span>Tudo do digital · fotolivro · caixa de presente</span><em>Sinal: R$ 80</em></div></label>
+    <div class="dark">O horário é confirmado com o pagamento do sinal, que é descontado do valor total. Valores de exemplo.</div>
+    <div style="font-weight:600;font-size:14px;margin-top:14px">Como vai pagar o sinal?</div>
+    <div class="pay"><label><input type="radio" name="pg" value="Pix" checked>Pix</label><label><input type="radio" name="pg" value="Cartão">Cartão</label><label><input type="radio" name="pg" value="Dinheiro">Dinheiro</label></div>
+    <label class="lab">Comprovante do sinal<input id="fF" type="file" accept="image/*,.pdf"></label></div>
+   <p class="err" id="fErr" role="alert"></p>
+   <button class="send" type="submit">Agendar meu ensaio</button>
+  </form>
+  <div class="card ok" id="okBox" hidden><h2>Pedido recebido!</h2><p id="okTxt"></p><p style="color:var(--mute);font-size:14px">Na versão real, o horário entra na Google Agenda da fotógrafa e ela recebe o comprovante. Aqui, veja o pedido aparecer na aba <b>Painel da fotógrafa</b>.</p><button class="send" type="button" id="again" style="background:var(--green)">Ver no painel</button></div>
+ </div>
+</section>
+
+<style>
+.pn{max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 50px}
+.pn h1{font-size:34px;color:var(--red)}.pn .sub{color:var(--mute);margin:2px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st b{display:block;font:600 32px/1 'Cormorant Garamond',serif}.st span{font-size:13px;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.filters button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.dayh{font:600 22px 'Cormorant Garamond',serif;margin:18px 0 8px;color:var(--ink)}
+.bk{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:8px}
+.bk.c{border-left-color:var(--green)}.bk.r{border-left-color:#9a9a9a;opacity:.75}
+.bk time{font:600 22px 'Cormorant Garamond',serif;color:var(--red);white-space:nowrap}
+.bk .who b{display:block}.bk .who span{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-top:4px}
+.p-a{background:#fff1d6;color:#8a5a00}.p-c{background:#e3f1e5;color:#1e6b34}.p-r{background:#eee;color:#666}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer}
+.acts .g{background:var(--green);border-color:var(--green);color:#fff}
+.empty{color:var(--mute);padding:20px;text-align:center;background:#fff;border-radius:14px;border:1px dashed var(--line)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bk{grid-template-columns:3.6em minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<section id="t-painel" hidden>
+ <div class="pn"><h1>Painel · Ensaios de Natal</h1><p class="sub">Só a fotógrafa vê. Confirma pagamentos, marca ensaios feitos e fala com o cliente.</p>
+  <div class="stats"><div class="st"><b id="sTot">0</b><span>agendamentos</span></div><div class="st"><b id="sCon">0</b><span>confirmados</span></div><div class="st"><b id="sAg">0</b><span>aguardando sinal</span></div><div class="st"><b id="sLiv">0</b><span>vagas livres</span></div></div>
+  <div class="filters" id="flt"><button class="on" data-f="todos">Todos</button><button data-f="Aguardando">Aguardando sinal</button><button data-f="Confirmado">Confirmados</button><button data-f="Realizado">Realizados</button></div>
+  <div id="list"></div>
+ </div>
+</section>
+
+<style>
+.es h1{color:var(--olive)}
+.turmas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.turmas button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.turmas button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.turmas .fm{margin-left:auto;background:#f6ecd6;border-color:#e4cf9f;color:#6b4e12}
+.kid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.kid b{display:block}.kid span{font-size:13px;color:var(--mute)}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;min-height:40px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.fbtn.yes{background:#f6ecd6;border-color:var(--gold);color:#6b4e12}.fbtn.out{text-decoration:line-through;color:#999}.fbtn.ask{background:#9b2c1f;color:#fff;border-color:#9b2c1f}
+.fl ol{margin:0;padding-left:1.4em}.fl li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fl .des li{text-decoration:line-through;color:#888}
+</style>
+<section id="t-escola" hidden>
+ <div class="pn es"><h1>Painel · Ensaios escolares</h1><p class="sub">Os responsáveis agendam pelo formulário; aqui a fotógrafa vê as turmas e controla a formatura.</p>
+  <div class="turmas" id="turmas"><button class="on" data-c="Todas">Todas</button><button data-c="ABC">ABC</button><button data-c="5º ano">5º ano</button><button class="fm" data-c="FORM" id="fmBtn">Formatura (0)</button></div>
+  <div id="kids"></div>
+  <div id="formView" class="fl" hidden></div>
+ </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* abas */
+const show=t=>{document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['form','painel','escola'].forEach(x=>$('#t-'+x).hidden=x!==t);window.scrollTo(0,0)};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+
+/* dados fictícios: Natal */
+const DAYS=[6,7,8,9,10,13,14,15,16,17,20],HOURS=['09h','09h40','10h20','11h','16h','16h40','17h20','18h'];
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+let B=[
+ {d:6,h:'09h',n:'Família Rocha',p:'Natal Digital',q:4,s:'Realizado',pg:'Pix'},
+ {d:7,h:'10h20',n:'Carla Mendes',p:'Natal com Álbum',q:3,s:'Confirmado',pg:'Pix'},
+ {d:8,h:'16h',n:'Renata e Paulo',p:'Natal Digital',q:2,s:'Confirmado',pg:'Cartão'},
+ {d:9,h:'17h20',n:'Família Andrade',p:'Natal com Álbum',q:6,s:'Aguardando',pg:'Dinheiro'},
+ {d:13,h:'09h40',n:'Bianca Lopes',p:'Natal Digital',q:3,s:'Aguardando',pg:'Pix'},
+ {d:15,h:'18h',n:'Marcos Vieira',p:'Natal Digital',q:5,s:'Confirmado',pg:'Pix'}];
+let selD=6,selH=null,flt='todos';
+const taken=(d,h)=>B.some(b=>b.d===d&&b.h===h&&b.s!=='Cancelado');
+const free=d=>HOURS.filter(h=>!taken(d,h)).length;
+function drawDays(){$('#days').innerHTML=DAYS.map(d=>{const w=WD[new Date(2026,11,d).getDay()];const f=free(d);return `<button type="button" class="day" data-d="${d}" aria-pressed="${d===selD}"><b>${w} ${d}/12</b><small>${f} ${f===1?'vaga':'vagas'}</small></button>`}).join('');
+ $('#slots').innerHTML=HOURS.map(h=>`<button type="button" class="slot" data-h="${h}" aria-pressed="${h===selH}" ${taken(selD,h)?'disabled':''}><b>${h}</b><small>${taken(selD,h)?'ocupado':'livre'}</small></button>`).join('')}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;selD=+b.dataset.d;selH=null;drawDays()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;selH=b.dataset.h;drawDays()});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#fN').value.trim(),w=$('#fW').value.trim();
+ let m='';if(!selH)m='Escolha um horário.';else if(!n)m='Escreva o nome do responsável.';else if(w.replace(/\D/g,'').length<10)m='Escreva o WhatsApp com DDD.';
+ const t=+$('#fT').value||0;if(!m&&(t<1||t>6))m='O ensaio é para 1 a 6 pessoas.';
+ $('#fErr').textContent=m;if(m)return;
+ const p=document.querySelector('input[name=pk]:checked').value,pg=document.querySelector('input[name=pg]:checked').value,hasF=$('#fF').files.length>0;
+ B.push({d:selD,h:selH,n,p,q:t,s:hasF?'Aguardando':'Aguardando',pg,novo:true});
+ $('#okTxt').textContent=`${n}, seu ensaio ficou pré-agendado para ${WD[new Date(2026,11,selD).getDay()]}, ${selD}/12, às ${selH} (${p}). Ele será confirmado assim que o sinal for conferido.`;
+ $('#f').hidden=true;$('#okBox').hidden=false;window.scrollTo(0,0);drawPanel()});
+$('#again').addEventListener('click',()=>{show('painel');$('#f').reset();selH=null;$('#f').hidden=false;$('#okBox').hidden=true;drawDays()});
+
+function drawPanel(){const act=B.filter(b=>b.s!=='Cancelado');
+ $('#sTot').textContent=act.length;$('#sCon').textContent=act.filter(b=>b.s==='Confirmado').length;$('#sAg').textContent=act.filter(b=>b.s==='Aguardando').length;
+ $('#sLiv').textContent=DAYS.reduce((a,d)=>a+free(d),0);
+ const list=act.filter(b=>flt==='todos'||b.s===flt).sort((a,b)=>a.d-b.d||HOURS.indexOf(a.h)-HOURS.indexOf(b.h));
+ if(!list.length){$('#list').innerHTML='<div class="empty">Nenhum agendamento neste filtro.</div>';return}
+ let html='',cur=null;
+ list.forEach(b=>{const i=B.indexOf(b);if(b.d!==cur){cur=b.d;html+=`<div class="dayh">${WD[new Date(2026,11,b.d).getDay()]}, ${b.d} de dezembro</div>`}
+  const cls=b.s==='Confirmado'?'c':b.s==='Realizado'?'r':'',pill=b.s==='Confirmado'?'p-c':b.s==='Realizado'?'p-r':'p-a',lab=b.s==='Aguardando'?'Aguardando sinal':b.s;
+  html+=`<div class="bk ${cls}"><time>${b.h}</time><div class="who"><b>${esc(b.n)}${b.novo?' · novo':''}</b><span>${esc(b.p)} · ${b.q} pessoas · sinal por ${esc(b.pg)}</span><br><span class="pill ${pill}">${lab}</span></div><div class="acts">${b.s==='Aguardando'?`<button class="g" data-a="conf" data-i="${i}">Confirmar sinal</button>`:''}${b.s==='Confirmado'?`<button data-a="feito" data-i="${i}">Marcar realizado</button>`:''}<button data-a="zap" data-i="${i}">WhatsApp</button>${b.s!=='Realizado'?`<button data-a="canc" data-i="${i}">Cancelar</button>`:''}</div></div>`});
+ $('#list').innerHTML=html}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=B[+b.dataset.i];
+ if(b.dataset.a==='conf')k.s='Confirmado';else if(b.dataset.a==='feito')k.s='Realizado';
+ else if(b.dataset.a==='canc'){if(b.dataset.sure){k.s='Cancelado'}else{b.dataset.sure=1;b.textContent='Tem certeza?';b.style.background='#9b2c1f';b.style.color='#fff';return}}
+ else if(b.dataset.a==='zap'){b.textContent='Abriria o WhatsApp';return}
+ drawPanel();drawDays()});
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));drawPanel()});
+
+/* dados fictícios: escolar */
+const K=[
+ ['Ana Clara','ABC','Mãe: Patrícia','12/11 · 09h'],['Bernardo','ABC','Mãe: Luciana','12/11 · 09h40'],['Cecília','ABC','Pai: Rodrigo','12/11 · 10h20'],['Davi Lucas','ABC','Mãe: Simone','12/11 · 11h'],
+ ['Elisa','5º ano','Mãe: Fernanda','13/11 · 15h'],['Felipe','5º ano','Avó: Marta','13/11 · 15h40'],['Gabriela','5º ano','Mãe: Juliana','13/11 · 16h20'],['Heitor','5º ano','Pai: André','13/11 · 17h'],['Isis','5º ano','Mãe: Carolina','Ainda não agendou']];
+const FS={'Elisa':'Confirmado','Felipe':'Confirmado','Gabriela':'Desistiu','Heitor':'Confirmado','Ana Clara':'Confirmado'};
+let turma='Todas',ask=null;
+function drawKids(){const n=Object.values(FS).filter(v=>v==='Confirmado').length;$('#fmBtn').textContent=`Formatura (${n})`;
+ if(turma==='FORM'){$('#kids').hidden=true;$('#formView').hidden=false;
+  const conf=Object.keys(FS).filter(k=>FS[k]==='Confirmado'),des=Object.keys(FS).filter(k=>FS[k]==='Desistiu');
+  $('#formView').innerHTML=`<div class="card" style="margin-top:8px"><h2 style="color:var(--olive)">Formandos</h2><p class="sub" style="margin:0 0 8px">${conf.length} confirmados · ${des.length} ${des.length===1?'desistiu':'desistiram'}</p><ol>${conf.map(k=>`<li><span>${esc(k)}</span><button class="fbtn" data-k="${esc(k)}" data-x="ret">Retirar</button></li>`).join('')}</ol>${des.length?`<h3 style="margin-top:16px;font-size:20px">Desistências</h3><ol class="des">${des.map(k=>`<li><span>${esc(k)}</span><button class="fbtn" style="text-decoration:none;color:var(--ink)" data-k="${esc(k)}" data-x="rea">Reativar</button></li>`).join('')}</ol>`:''}</div>`;return}
+ $('#kids').hidden=false;$('#formView').hidden=true;
+ $('#kids').innerHTML=K.filter(k=>turma==='Todas'||k[1]===turma).map(([n,c,r,h])=>{const s=FS[n],a=ask===n;
+  const btn=a?`<button class="fbtn ask" data-k="${esc(n)}" data-x="sure">Retirar da formatura?</button>`:s==='Confirmado'?`<button class="fbtn yes" data-k="${esc(n)}" data-x="ask">Formando</button>`:s==='Desistiu'?`<button class="fbtn out" data-k="${esc(n)}" data-x="rea">Desistiu</button>`:`<button class="fbtn" data-k="${esc(n)}" data-x="add">+ Formatura</button>`;
+  return `<div class="kid"><div><b>${esc(n)} <span>· ${c}</span></b><span>${esc(r)} · ${esc(h)}</span></div>${btn}</div>`}).join('')}
+$('#t-escola').addEventListener('click',e=>{const t=e.target.closest('#turmas button');if(t){turma=t.dataset.c;ask=null;document.querySelectorAll('#turmas button').forEach(x=>x.classList.toggle('on',x===t));drawKids();return}
+ const b=e.target.closest('.fbtn');if(!b)return;const k=b.dataset.k,x=b.dataset.x;
+ if(x==='add'||x==='rea'){FS[k]='Confirmado';ask=null}else if(x==='ask'){ask=k}else if(x==='sure'||x==='ret'){FS[k]='Desistiu';ask=null}
+ drawKids()});
+drawDays();drawPanel();drawKids();
+}
+</script>
+</body></html>

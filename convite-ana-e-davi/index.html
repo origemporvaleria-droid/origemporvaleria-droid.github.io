@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convite Ana e Davi</title>
+<meta name="claude:search" content="Convite de casamento digital e interativo, de exemplo. Abre com um envelope que se desfaz ao toque, mostra os nomes, contagem regressiva, programação, local com mapa, traje, lista de presentes e um formulário que confirma presença pelo WhatsApp. Estilo elegante em verde eucalipto, branco e dourado, como um convite impresso de papelaria fina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: delicado, festivo, elegante
+   IDEA: um convite de papelaria fina que sai do envelope e vira página
+   PICTURE: o envelope que se abre e, por dentro, o cartão com os nomes em letra cursiva e ramos de eucalipto
+   COLOUR and TYPE: eucalipto #3e5a4b, papel branco #fdfcf9, sálvia #dfe7df, dourado #b08a4a; Pinyon Script + Cormorant + Inter
+   LAYOUT: uma coluna estreita como um cartão, seções em sequência, botão de confirmação fixo no fim */
+:root{color-scheme:light;--bg:#f3f5f1;--paper:#fdfcf9;--ink:#26332b;--mute:#5f6b63;--green:#3e5a4b;--sage:#dfe7df;--gold:#9a7536;--line:#d9dfd8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.env{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#4b6b5a,#2c4136);transition:opacity .9s ease .5s,visibility 0s 1.4s}
+.env.open{opacity:0;visibility:hidden}
+.env button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:22px;color:#f3efe4;text-align:center}
+.env button:focus-visible{outline:3px solid #e9d3a6;outline-offset:8px;border-radius:12px}
+.env svg{width:min(78vw,340px);height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.flap{transform-origin:50% 0;transition:transform .8s cubic-bezier(.6,.05,.3,1)}
+.env.open .flap{transform:rotateX(180deg)}
+.env .hint{font:500 15px Inter,sans-serif;letter-spacing:.02em;opacity:.9}
+.env .who{font:400 40px/1 'Pinyon Script',cursive;color:#f3e3bf}
+</style>
+<div class="env" id="env">
+ <button id="openBtn" aria-label="Abrir o convite">
+  <span class="who">Ana &amp; Davi</span>
+  <svg viewBox="0 0 340 230" aria-hidden="true">
+   <rect x="4" y="4" width="332" height="222" rx="10" fill="#fdfcf9"/>
+   <path d="M4 222 170 110 336 222" fill="none" stroke="#e4e0d5" stroke-width="2"/>
+   <path class="flap" d="M4 6 170 128 336 6Z" fill="#f4f0e6" stroke="#e4e0d5" stroke-width="2"/>
+   <circle cx="170" cy="124" r="24" fill="#9a7536"/><circle cx="170" cy="124" r="17" fill="none" stroke="#d8bd85" stroke-width="1.5"/>
+   <text x="170" y="131" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="20" fill="#fbf3e2">A&amp;D</text>
+  </svg>
+  <span class="hint">Toque para abrir o convite</span>
+ </button>
+</div>
+
+<style>
+.card{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
+.hero{position:relative;text-align:center;padding:64px 28px 48px;overflow:hidden}
+.hero{padding-top:92px}
+.hero>*:not(.leaf){position:relative;z-index:1}
+.hero .leaf{position:absolute;width:130px;height:auto;opacity:.85;z-index:0}
+.hero .l1{top:-14px;left:-26px}.hero .l2{bottom:-34px;right:-34px;transform:rotate(180deg);opacity:.5}
+.kick{font-size:13px;letter-spacing:.08em;color:var(--mute);margin:0 0 14px}
+.names{font:400 clamp(58px,16vw,84px)/1 'Pinyon Script',cursive;color:var(--green);margin:6px 0 10px;font-weight:400}
+.date{font:600 24px/1.2 'Cormorant Garamond',serif;color:var(--ink);margin:16px 0 4px}
+.place{color:var(--mute);margin:0}
+.sample{font-size:13px;color:var(--mute);background:var(--sage);display:inline-block;padding:4px 12px;border-radius:99px;margin-top:22px}
+</style>
+<main class="card" id="card">
+<section class="hero">
+ <svg class="leaf l1" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 20C60 40 110 80 170 170" fill="none" stroke="#5d7a69" stroke-width="2"/><g fill="#8fa898"><ellipse cx="40" cy="30" rx="15" ry="9" transform="rotate(30 40 30)"/><ellipse cx="62" cy="58" rx="16" ry="10" transform="rotate(-20 62 58)"/><ellipse cx="88" cy="70" rx="15" ry="9" transform="rotate(50 88 70)"/><ellipse cx="108" cy="102" rx="16" ry="10" transform="rotate(-10 108 102)"/><ellipse cx="132" cy="116" rx="14" ry="9" transform="rotate(60 132 116)"/></g><g fill="#c7d4c9"><ellipse cx="148" cy="148" rx="13" ry="8" transform="rotate(10 148 148)"/><ellipse cx="80" cy="44" rx="10" ry="6" transform="rotate(70 80 44)"/></g></svg>
+ <svg class="leaf l2" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 20C60 40 110 80 170 170" fill="none" stroke="#5d7a69" stroke-width="2"/><g fill="#8fa898"><ellipse cx="40" cy="30" rx="15" ry="9" transform="rotate(30 40 30)"/><ellipse cx="62" cy="58" rx="16" ry="10" transform="rotate(-20 62 58)"/><ellipse cx="88" cy="70" rx="15" ry="9" transform="rotate(50 88 70)"/><ellipse cx="108" cy="102" rx="16" ry="10" transform="rotate(-10 108 102)"/></g></svg>
+ <p class="kick">Com a bênção de Deus e de nossas famílias, convidamos você para o nosso casamento</p>
+ <h1 class="names" id="nNames">Ana &amp; Davi</h1>
+ <p class="date" id="nDate">Sábado, 15 de maio de 2027 · 16h</p>
+ <p class="place" id="nPlace">Sítio Boa Vista · Remanso, Bahia</p>
+ <span class="sample">Convite de exemplo: nomes, datas e local fictícios</span>
+</section>
+
+<style>
+.count{background:var(--green);color:#f3efe4;padding:34px 24px;text-align:center}
+.count h2{font-size:26px;color:#f3e3bf;margin-bottom:16px;font-weight:500}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:400px;margin:0 auto}
+.cd div{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 4px}
+.cd b{display:block;font:600 clamp(28px,8vw,40px)/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;opacity:.85}
+</style>
+<section class="count" aria-labelledby="cdT">
+ <h2 id="cdT">Falta pouco</h2>
+ <div class="cd" id="cd"><div><b id="cdD">0</b><span>dias</span></div><div><b id="cdH">0</b><span>horas</span></div><div><b id="cdM">0</b><span>minutos</span></div><div><b id="cdS">0</b><span>segundos</span></div></div>
+</section>
+
+<style>
+.sec{padding:44px 28px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:32px;line-height:1.1;color:var(--green);margin-bottom:18px;text-align:center}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tl li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0}
+.tl time{font:600 22px/1.2 'Cormorant Garamond',serif;color:var(--gold);white-space:nowrap}
+.tl b{display:block;font-weight:600}.tl span{color:var(--mute);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--green);color:#fff}
+.btn svg{width:18px;height:18px}
+.info{display:grid;gap:14px;text-align:center}
+.info p{margin:0;color:var(--mute)}
+.chip{display:inline-block;background:var(--sage);color:var(--green);font-weight:600;padding:6px 14px;border-radius:99px;font-size:14px;margin:2px}
+</style>
+<section class="sec" aria-labelledby="progT">
+ <h2 id="progT">Programação</h2>
+ <ol class="tl" id="prog"></ol>
+</section>
+
+<section class="sec" aria-labelledby="locT">
+ <h2 id="locT">Local</h2>
+ <div class="info">
+  <p><b style="color:var(--ink);font-size:18px" id="lName">Sítio Boa Vista</b><br><span id="lAddr">Estrada do Lago, km 3 · Remanso, Bahia</span></p>
+  <div class="btns">
+   <a class="btn fill" id="mapBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Abrir no mapa</a>
+   <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Salvar na agenda</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="trajeT">
+ <h2 id="trajeT">Traje</h2>
+ <div class="info"><p>Esporte fino. A cerimônia será ao ar livre, no gramado: sapatos de salto fino podem afundar.</p>
+ <div><span class="chip">Tons claros</span><span class="chip">Verde</span><span class="chip">Terrosos</span></div>
+ <p style="font-size:14px">Pedimos que as convidadas evitem o branco.</p></div>
+</section>
+
+<section class="sec" aria-labelledby="presT">
+ <h2 id="presT">Presentes</h2>
+ <div class="info"><p>A sua presença é o nosso maior presente. Se quiser nos agraciar com algo mais, preparamos uma lista e também aceitamos Pix.</p>
+ <div class="btns"><a class="btn" id="giftBtn" href="#" target="_blank" rel="noopener">Ver lista de presentes</a><button class="btn" id="pixBtn" type="button">Copiar chave Pix</button></div>
+ <p id="pixMsg" role="status" style="font-size:14px;min-height:1.4em"></p></div>
+</section>
+
+<style>
+.rsvp{padding:44px 28px 56px;background:var(--sage)}
+.rsvp h2{font-size:32px;color:var(--green);text-align:center;margin-bottom:6px}
+.rsvp .lead{text-align:center;color:var(--mute);margin:0 0 20px}
+.f{display:grid;gap:14px;max-width:420px;margin:0 auto}
+.f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{width:100%;min-height:48px;border:1px solid #c5cfc6;border-radius:12px;padding:10px 14px;background:#fff;font-size:16px;font-weight:400}
+.f textarea{min-height:90px;resize:vertical}
+.seg{display:flex;gap:8px}.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid #c5cfc6;border-radius:12px;background:#fff;cursor:pointer;font-weight:600}
+.seg input{width:18px;height:18px;min-height:0;accent-color:var(--green);margin:0}
+.seg label:has(input:checked){border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.err{color:#9b2c1f;font-size:14px;min-height:1.3em;margin:0}
+.done{text-align:center;color:var(--green);font-weight:600}
+.foot{text-align:center;padding:26px 20px 36px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--green)}
+</style>
+<section class="rsvp" aria-labelledby="rsvpT">
+ <h2 id="rsvpT">Confirme sua presença</h2>
+ <p class="lead" id="rsvpLead">Responda até 15 de abril de 2027, por favor.</p>
+ <form class="f" id="f" novalidate>
+  <label>Seu nome<input id="fName" autocomplete="name" placeholder="Nome e sobrenome"></label>
+  <div><span style="font-weight:600;font-size:15px;display:block;margin-bottom:6px">Você vai?</span>
+   <div class="seg" role="radiogroup"><label><input type="radio" name="go" value="sim" checked> Vou, sim</label><label><input type="radio" name="go" value="nao"> Não poderei</label></div></div>
+  <label id="qWrap">Quantas pessoas, contando você?<select id="fQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Recado para os noivos (opcional)<textarea id="fMsg" placeholder="Escreva algo carinhoso"></textarea></label>
+  <p class="err" id="fErr" role="alert"></p>
+  <button class="btn fill" type="submit" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Enviar pelo WhatsApp</button>
+  <p class="done" id="fDone" role="status"></p>
+ </form>
+</section>
+<footer class="foot">Convite digital criado por <b>Origem</b> · @origem.porvaleria</footer>
+</main>
+
+<script>
+{
+/* ======= EDITE AQUI para cada cliente ======= */
+const C={
+ nomes:'Ana & Davi',
+ data:'2027-05-15T16:00:00-03:00', fim:'2027-05-16T01:00:00-03:00',
+ dataTexto:'Sábado, 15 de maio de 2027 · 16h',
+ local:'Sítio Boa Vista', endereco:'Estrada do Lago, km 3 · Remanso, Bahia', cidade:'Remanso, Bahia',
+ mapa:'Remanso, Bahia',
+ prazo:'15 de abril de 2027',
+ whatsapp:'', /* número dos noivos com DDI e DDD, só dígitos, ex.: 5574999990000. Vazio: a pessoa escolhe o contato */
+ pix:'', /* chave Pix dos noivos */
+ lista:'', /* link da lista de presentes */
+ programa:[['16h','Cerimônia','No gramado, ao pôr do sol'],['17h','Coquetel','Fotos com os noivos e brinde'],['19h','Jantar','Buffet com comida regional'],['20h30','Festa','Pista aberta até tarde']]
+};
+/* ============================================ */
+const $=s=>document.querySelector(s);
+const env=$('#env');
+$('#openBtn').addEventListener('click',()=>{env.classList.add('open');setTimeout(()=>{env.remove();$('#card').focus?.()},1500)});
+$('#nNames').textContent=C.nomes;$('#nDate').textContent=C.dataTexto;$('#nPlace').textContent=C.local+' · '+C.cidade;
+$('#lName').textContent=C.local;$('#lAddr').textContent=C.endereco;$('#rsvpLead').textContent='Responda até '+C.prazo+', por favor.';
+$('#prog').innerHTML=C.programa.map(()=>'<li><time></time><div><b></b><span></span></div></li>').join('');
+[...$('#prog').children].forEach((li,i)=>{const[h,t,d]=C.programa[i];li.querySelector('time').textContent=h;li.querySelector('b').textContent=t;li.querySelector('span').textContent=d});
+$('#mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapa);
+const g=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+$('#calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Casamento '+C.nomes)+'&dates='+g(C.data)+'/'+g(C.fim)+'&location='+encodeURIComponent(C.local+', '+C.endereco);
+if(C.lista)$('#giftBtn').href=C.lista;else{$('#giftBtn').removeAttribute('href');$('#giftBtn').addEventListener('click',e=>{e.preventDefault();$('#pixMsg').textContent='No convite de verdade, este botão abre a lista dos noivos.'})}
+$('#pixBtn').addEventListener('click',async()=>{if(!C.pix){$('#pixMsg').textContent='No convite de verdade, aqui fica a chave Pix dos noivos.';return}
+ try{await navigator.clipboard.writeText(C.pix);$('#pixMsg').textContent='Chave Pix copiada!'}catch(e){$('#pixMsg').textContent='Chave Pix: '+C.pix}});
+const T=new Date(C.data).getTime(),pad=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));
+ $('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=pad(Math.floor(s%86400/3600));$('#cdM').textContent=pad(Math.floor(s%3600/60));$('#cdS').textContent=pad(s%60);
+ if(s===0)$('#cdT').textContent='Hoje é o grande dia!'}
+tick();setInterval(tick,1000);
+const go=()=>document.querySelector('input[name=go]:checked').value;
+document.querySelectorAll('input[name=go]').forEach(r=>r.addEventListener('change',()=>{$('#qWrap').hidden=go()!=='sim'}));
+$('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim();
+ if(!n){$('#fErr').textContent='Escreva o seu nome para os noivos saberem quem é.';$('#fName').focus();return}
+ $('#fErr').textContent='';
+ const yes=go()==='sim',q=$('#fQty').value,m=$('#fMsg').value.trim();
+ let txt=yes?`Olá! Aqui é ${n}. Confirmo presença no casamento de ${C.nomes} (${q} ${q==='1'?'pessoa':'pessoas'}).`:`Olá! Aqui é ${n}. Infelizmente não poderei ir ao casamento de ${C.nomes}.`;
+ if(m)txt+=`\nRecado: ${m}`;
+ const url='https://wa.me/'+(C.whatsapp||'')+'?text='+encodeURIComponent(txt);
+ const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ $('#fDone').textContent=yes?'Obrigado! Agora é só tocar em enviar no WhatsApp.':'Obrigado por avisar! Toque em enviar no WhatsApp.'});
+}
+</script>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Origem</title>
+<meta name="claude:search" content="Formulário de briefing de um estúdio criativo, em etapas, onde o cliente conta quem é, escolhe os serviços que deseja (identidade visual, site, agendamento, edição de vídeo, presets, convite digital) e responde perguntas sobre estilo, cores, referências e prazo. No fim, revisa o resumo e envia pelo WhatsApp. Visual claro e elegante em tons de leite, areia e café, com títulos em serifa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: afetuoso e elegante, uma conversa calma entre a cliente e o estúdio
+   IDEA: uma ficha de ateliê, preenchida por etapas, que vira um pedido sob medida
+   PICTURE: o próprio formulário, numa coluna serena sobre papel leite, com fio dourado
+   COLOUR and TYPE: Leite, Areia, Café; Caramelo e Ouro nos detalhes; Urucum só no botão. Cormorant Garamond + Inter
+   LAYOUT: cabeçalho curto, trilha de etapas, um cartão por etapa, botões no pé */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF7F1,#1E120C);--card:light-dark(#FFFFFF,#2B1A12);--sand:light-dark(#E9DFD2,#3A261B);
+--ink:light-dark(#2B1A12,#FBF7F1);--soft:light-dark(#6B5547,#D9CBBB);--line:light-dark(#E2D6C7,#4A3326);
+--gold:light-dark(#A8813F,#C9A15E);--caramel:#B98B5A;--cta:#C9431F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 64px}
+header{text-align:center;margin-bottom:28px}
+.brand{font-size:22px;letter-spacing:.02em;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:12px}
+.brand::before,.brand::after{content:"";height:1px;width:48px;background:var(--gold);opacity:.6}
+h1{font-size:clamp(34px,6vw,48px);margin:14px 0 10px}
+.lead{color:var(--soft);max-width:52ch;margin:0 auto}
+.steps{display:flex;gap:6px;margin:30px 0 18px;padding:0;list-style:none}
+.steps li{flex:1;font-size:13px;color:var(--soft);text-align:center}
+.steps li::before{content:"";display:block;height:3px;border-radius:3px;background:var(--line);margin-bottom:8px;transition:background .4s}
+.steps li.on{color:var(--ink);font-weight:500}.steps li.on::before,.steps li.done::before{background:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);box-shadow:0 18px 40px -28px rgba(43,26,18,.35)}
+.card h2{font-size:32px;margin-bottom:6px}
+.card>p.hint{color:var(--soft);margin:0 0 22px}
+.sec{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+.sec h3{font-size:26px;color:var(--gold);margin-bottom:4px}
+.f{margin:0 0 20px}
+label.l,.l{display:block;font-weight:500;margin-bottom:8px}
+.l small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;transition:.2s}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.svc .chip span{display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;padding:16px;height:100%;gap:4px}
+.svc b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;line-height:1.1}
+.svc em{font-style:normal;font-size:13px;color:var(--soft)}
+.svc .chip input:checked+span em{color:inherit;opacity:.8}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+button,.btn{font:500 16px Inter,sans-serif;min-height:48px;padding:12px 22px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cta{background:var(--cta);border-color:var(--cta);color:#fff}
+.cta:hover{filter:brightness(.92)}
+.err{color:var(--cta);font-size:14px;margin:8px 0 0;min-height:1em}
+.sum{background:var(--sand);border-radius:14px;padding:18px 20px;white-space:pre-wrap;font-size:15px;line-height:1.6;max-height:420px;overflow:auto}
+.end{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:32px}
+footer i{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--gold)}
+[hidden]{display:none!important}
+.card{animation:in .45s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.card{animation:none}.steps li::before{transition:none}}
+@media(max-width:600px){.steps li{font-size:0}.steps li.on{font-size:12px}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Origem</div>
+  <h1>Vamos criar algo com a sua cara</h1>
+  <p class="lead">Conte um pouco sobre você e sobre o que imagina. Com essas respostas eu monto uma proposta única, feita sob medida para a sua história.</p>
+</header>
+<ol class="steps" id="steps"></ol>
+<form id="form" novalidate>
+  <section class="card" data-step="0">
+    <h2>Quem é você</h2>
+    <p class="hint">Só o básico para eu conseguir falar com você.</p>
+    <div class="f"><label class="l" for="nome">Seu nome *</label><input type="text" id="nome" autocomplete="name"></div>
+    <div class="f"><label class="l" for="whats">WhatsApp *</label><input type="tel" id="whats" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+    <div class="f"><label class="l" for="insta">Instagram <small>(opcional)</small></label><input type="text" id="insta" placeholder="@seuperfil"></div>
+    <div class="f"><label class="l" for="negocio">Nome da marca, negócio ou evento <small>(se tiver)</small></label><input type="text" id="negocio"></div>
+    <div class="f"><label class="l" for="cidade">Cidade <small>(opcional)</small></label><input type="text" id="cidade"></div>
+    <p class="err" id="e0"></p>
+  </section>
+
+  <section class="card" data-step="1" hidden>
+    <h2>O que você deseja</h2>
+    <p class="hint">Pode escolher mais de um serviço.</p>
+    <div class="svc" id="svcs"></div>
+    <p class="err" id="e1"></p>
+  </section>
+
+  <section class="card" data-step="2" hidden>
+    <h2>Os detalhes</h2>
+    <p class="hint">Responda o que souber. Se tiver dúvida, deixe em branco que a gente conversa.</p>
+    <div id="det"></div>
+  </section>
+
+  <section class="card" data-step="3" hidden>
+    <h2>Seu estilo</h2>
+    <p class="hint">É aqui que o trabalho ganha a sua cara.</p>
+    <div id="estilo"></div>
+  </section>
+
+  <section class="card" data-step="4" hidden>
+    <h2>Tudo pronto</h2>
+    <p class="hint">Confira o resumo. Ao tocar em enviar, ele abre no WhatsApp da Origem já escrito, é só mandar.</p>
+    <div class="sum" id="sum"></div>
+    <div class="end">
+      <a class="btn cta" id="send" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button type="button" id="copy">Copiar resumo</button>
+    </div>
+    <p class="note" id="cnote">Se o WhatsApp não abrir, copie o resumo e envie para (74) 98138-3865.</p>
+  </section>
+
+  <div class="nav">
+    <button type="button" id="back">Voltar</button>
+    <button type="button" class="cta" id="next">Continuar</button>
+  </div>
+</form>
+<footer><i>Único, como você.</i><br>Origem · estúdio criativo · @origem.porvaleria</footer>
+</div>
+
+<script>
+{
+const WA='5574981383865';
+const STEPS=['Você','Serviços','Detalhes','Estilo','Enviar'];
+const SERV=[
+ {id:'id',t:'Identidade visual',d:'Logo, paleta e kit para redes',q:[
+  {id:'id_tem',t:'Você já tem logo?',k:'r',o:['Não, quero criar do zero','Tenho, mas quero renovar','Tenho e quero manter']},
+  {id:'id_prec',t:'O que você precisa?',k:'c',o:['Logo','Paleta de cores e fontes','Modelos de posts','Capas de destaques','Foto de perfil','Cartão de visita','Manual da marca']},
+  {id:'id_faz',t:'O que sua marca faz e para quem?',k:'a'},
+  {id:'id_pal',t:'Três palavras que descrevem sua marca',k:'t',p:'Ex.: acolhedora, moderna, natural'}]},
+ {id:'site',t:'Site ou página',d:'Página de links, landing page, portfólio',q:[
+  {id:'si_tipo',t:'Que tipo de página?',k:'r',o:['Página de links (bio do Instagram)','Landing page de um serviço ou produto','Portfólio','Site completo','Não sei ainda']},
+  {id:'si_sec',t:'O que não pode faltar?',k:'c',o:['Sobre mim','Serviços','Portfólio ou galeria','Depoimentos','Perguntas frequentes','Botão para WhatsApp','Formulário de contato','Agendamento']},
+  {id:'si_mat',t:'Você já tem textos e fotos?',k:'r',o:['Tenho tudo','Tenho uma parte','Preciso de ajuda com isso']},
+  {id:'si_dom',t:'Tem domínio próprio (ex.: seunome.com.br)?',k:'r',o:['Sim','Não','Não sei o que é']}]},
+ {id:'ag',t:'Agendamento sob medida',d:'Sistema para receber reservas',q:[
+  {id:'ag_oque',t:'O que seus clientes vão agendar?',k:'a',p:'Ex.: ensaios de Natal, atendimentos, aulas, formatura'},
+  {id:'ag_info',t:'Que informações o cliente precisa preencher?',k:'a',p:'Ex.: nome, telefone, data, pacote escolhido'},
+  {id:'ag_rec',t:'Recursos que você quer',k:'c',o:['Escolha de data e horário','Escolha de pacote','Painel para acompanhar as reservas','Aviso de vagas esgotadas','Informações de pagamento ou sinal','Confirmação pelo WhatsApp']},
+  {id:'ag_per',t:'Vai ser para um período específico?',k:'t',p:'Ex.: dezembro, temporada de formaturas, o ano todo'}]},
+ {id:'vid',t:'Edição de vídeo',d:'Reels e Stories',q:[
+  {id:'vi_fmt',t:'Quais formatos?',k:'c',o:['Reels','Stories','TikTok','YouTube','Outro']},
+  {id:'vi_qtd',t:'Quantos vídeos você imagina?',k:'r',o:['Um vídeo','Alguns por mês','Um pacote fixo por mês','Não sei ainda']},
+  {id:'vi_mat',t:'Você já tem o material gravado?',k:'r',o:['Sim, já gravei','Vou gravar','Preciso de orientação para gravar']},
+  {id:'vi_est',t:'Como você imagina a edição?',k:'c',o:['Dinâmica, com cortes rápidos','Calma e estética','Com legendas na tela','Com música em alta','Com narração','Com a cor das minhas fotos']}]},
+ {id:'pre',t:'Presets',d:'Filtros para fotos e vídeos',q:[
+  {id:'pr_para',t:'Para quê?',k:'r',o:['Fotos','Vídeos','Fotos e vídeos']},
+  {id:'pr_onde',t:'Onde você edita?',k:'r',o:['Celular','Computador','Os dois']},
+  {id:'pr_clima',t:'Que clima você quer nas imagens?',k:'c',o:['Quente e dourado','Terroso','Claro e limpo','Frio','Preto e branco','Vintage','Contrastado','Suave e pastel']},
+  {id:'pr_uso',t:'Os presets são para…',k:'r',o:['Usar no meu perfil','Usar nos trabalhos com clientes','Vender ou presentear']}]},
+ {id:'conv',t:'Convite digital',d:'Casamento, aniversário, evento',q:[
+  {id:'co_tipo',t:'Que evento é?',k:'r',o:['Casamento','Aniversário','Chá de bebê ou revelação','Batizado','Formatura','Evento de empresa','Outro']},
+  {id:'co_quem',t:'Quem são os homenageados?',k:'t',p:'Nomes como devem aparecer no convite'},
+  {id:'co_data',t:'Data, horário e local',k:'a'},
+  {id:'co_rec',t:'O convite precisa ter…',k:'c',o:['Confirmação de presença','Mapa do local','Lista de presentes ou Pix','Contagem regressiva','Música','Galeria de fotos','Traje sugerido','Programação do dia']}]}
+];
+const ESTILO=[
+ {id:'es_sens',t:'Que sensação o trabalho deve passar?',k:'c',o:['Elegante','Delicado','Moderno','Minimalista','Afetivo','Rústico','Sofisticado','Divertido','Ousado','Natural']},
+ {id:'es_cor',t:'Cores que você ama',k:'c',sw:{'Terrosos':'#B98B5A','Neutros e nude':'#E9DFD2','Branco e off-white':'#FBF7F1','Preto':'#1b1b1b','Dourado':'#C9A15E','Verde':'#6E7F5C','Azul':'#4F6D8A','Rosa':'#D9A3A6','Vermelho':'#B5322A','Lilás':'#A493B8','Amarelo':'#E2B84A','Coloridos':'linear-gradient(135deg,#E2B84A,#C9431F,#4F6D8A)'}},
+ {id:'es_ncor',t:'Alguma cor que você não quer?',k:'t'},
+ {id:'es_pub',t:'Quem é o seu público?',k:'a',p:'Idade, estilo de vida, o que valorizam'},
+ {id:'es_ref',t:'Referências que você admira',k:'a',p:'Perfis, sites ou marcas. Pode colar links'},
+ {id:'es_hist',t:'Conte um pouco da sua história',k:'a',p:'O que torna você ou seu negócio único?'},
+ {id:'es_prazo',t:'Para quando você precisa?',k:'r',o:['O quanto antes','Em até 15 dias','Em até 1 mês','Sem pressa']},
+ {id:'es_data',t:'Tem uma data específica?',k:'t',p:'Ex.: lançamento dia 20/01'},
+ {id:'es_obs',t:'Mais alguma coisa?',k:'a'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=q=>{
+ if(q.k==='t')return `<div class="f"><label class="l" for="${q.id}">${q.t}</label><input type="text" id="${q.id}" placeholder="${q.p||''}"></div>`;
+ if(q.k==='a')return `<div class="f"><label class="l" for="${q.id}">${q.t}</label><textarea id="${q.id}" placeholder="${q.p||''}"></textarea></div>`;
+ const opts=q.sw?Object.keys(q.sw):q.o,type=q.k==='r'?'radio':'checkbox';
+ return `<fieldset class="f" style="border:0;padding:0;margin:0 0 20px"><legend class="l">${q.t}${q.k==='c'?' <small>(pode marcar vários)</small>':''}</legend><div class="chips">${opts.map(o=>`<label class="chip"><input type="${type}" name="${q.id}" value="${o}"><span>${q.sw?`<i class="sw" style="background:${q.sw[o]}"></i>`:''}${o}</span></label>`).join('')}</div></fieldset>`;
+};
+$('#steps').innerHTML=STEPS.map(s=>`<li>${s}</li>`).join('');
+$('#svcs').innerHTML=SERV.map(s=>`<label class="chip"><input type="checkbox" name="serv" value="${s.id}"><span><b>${s.t}</b><em>${s.d}</em></span></label>`).join('');
+$('#det').innerHTML=SERV.map(s=>`<div class="sec" data-svc="${s.id}" hidden><h3>${s.t}</h3>${s.q.map(field).join('')}</div>`).join('');
+$('#estilo').innerHTML=ESTILO.map(field).join('');
+const KEY='origem-briefing-v1';
+const save=()=>{try{const d={};document.querySelectorAll('#form input,#form textarea').forEach(el=>{if(el.type==='checkbox'||el.type==='radio'){if(el.checked)(d[el.name]=d[el.name]||[]).push(el.value)}else if(el.id)d[el.id]=el.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');document.querySelectorAll('#form input,#form textarea').forEach(el=>{if(el.type==='checkbox'||el.type==='radio'){el.checked=(d[el.name]||[]).includes(el.value)}else if(el.id&&typeof d[el.id]==='string')el.value=d[el.id]})}catch(e){}};
+load();
+const val=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+const picks=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);
+const chosen=()=>SERV.filter(s=>picks('serv').includes(s.id));
+const ans=q=>q.k==='t'||q.k==='a'?val(q.id):picks(q.id).join(', ');
+let step=0;
+const show=()=>{
+ document.querySelectorAll('[data-step]').forEach(c=>c.hidden=+c.dataset.step!==step);
+ [...$('#steps').children].forEach((li,i)=>{li.className=i===step?'on':i<step?'done':''});
+ $('#back').style.visibility=step?'visible':'hidden';
+ $('#next').hidden=step===4;
+ $('#next').textContent=step===3?'Ver resumo':'Continuar';
+ if(step===2){const ids=chosen().map(s=>s.id);document.querySelectorAll('[data-svc]').forEach((d,i)=>{d.hidden=!ids.includes(d.dataset.svc)});const first=document.querySelector('[data-svc]:not([hidden])');if(first)first.style.borderTop='0',first.style.marginTop='0',first.style.paddingTop='0';document.querySelectorAll('[data-svc]:not([hidden])').forEach(d=>{if(d!==first)d.style.cssText=''})}
+ if(step===4)build();
+ window.scrollTo({top:$('#steps').offsetTop-16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+};
+const build=()=>{
+ const L=[];const add=(k,v)=>{if(v)L.push(`*${k}:* ${v}`)};
+ L.push('*Briefing · Origem*','');
+ add('Nome',val('nome'));add('WhatsApp',val('whats'));add('Instagram',val('insta'));add('Marca, negócio ou evento',val('negocio'));add('Cidade',val('cidade'));
+ L.push('',`*Serviços:* ${chosen().map(s=>s.t).join(', ')}`);
+ chosen().forEach(s=>{const rows=s.q.map(q=>[q.t,ans(q)]).filter(r=>r[1]);if(rows.length){L.push('',`— ${s.t.toUpperCase()} —`);rows.forEach(r=>add(r[0].replace(/[?…:]$/,''),r[1]))}});
+ const er=ESTILO.map(q=>[q.t,ans(q)]).filter(r=>r[1]);
+ if(er.length){L.push('','— ESTILO E PRAZO —');er.forEach(r=>add(r[0].replace(/[?…:]$/,''),r[1]))}
+ const txt=L.join('\n');
+ $('#sum').textContent=txt.replace(/\*/g,'');
+ $('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+ return txt;
+};
+$('#next').addEventListener('click',()=>{
+ if(step===0){const ok=val('nome')&&val('whats').replace(/\D/g,'').length>=10;$('#e0').textContent=ok?'':'Preencha seu nome e um WhatsApp com DDD.';if(!ok)return}
+ if(step===1){const ok=chosen().length>0;$('#e1').textContent=ok?'':'Escolha pelo menos um serviço.';if(!ok)return}
+ step=Math.min(4,step+1);show();
+});
+$('#back').addEventListener('click',()=>{step=Math.max(0,step-1);show()});
+$('#form').addEventListener('input',save);$('#form').addEventListener('change',save);
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(build().replace(/\*/g,''));$('#copy').textContent='Copiado'}catch(e){$('#cnote').textContent='Não consegui copiar automaticamente. Selecione o texto do resumo e copie.'}setTimeout(()=>$('#copy').textContent='Copiar resumo',2200)});
+show();
+}
+</script>
+</body>
+</html>

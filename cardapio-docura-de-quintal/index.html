@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Doçura de Quintal · cardápio-site</title>
+<meta name="description" content="Escolha o doce, ponha na sacola e o pedido sai escrito. Modelo fictício da Origem Estúdio Criativo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Origem Estúdio Criativo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Doçura de Quintal · cardápio-site">
+<meta property="og:description" content="Escolha o doce, ponha na sacola e o pedido sai escrito. Modelo fictício da Origem Estúdio Criativo.">
+<meta property="og:url" content="https://origemporvaleria-droid.github.io/cardapio-docura-de-quintal/">
+<meta property="og:image" content="https://origemporvaleria-droid.github.io/cardapio-docura-de-quintal/capinha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4a9b8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:SH;src:url(f/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:FI;font-weight:400;src:url(f/figtree-latin-400-normal.woff2)}
+@font-face{font-family:FI;font-weight:600;src:url(f/figtree-latin-600-normal.woff2)}
+@font-face{font-family:FI;font-weight:700;src:url(f/figtree-latin-700-normal.woff2)}
+:root{color-scheme:light;--c:#f4a9b8;--k:#6d1230;--cre:#fff6e9;--b:#6d1230;--bt:#f4a9b8}
+*{box-sizing:border-box;margin:0}
+html{background:#3b1d12;scroll-behavior:smooth}
+body{font:400 16px/1.4 FI,system-ui,sans-serif;color:#3b1d12;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.wrap{max-width:480px;margin:auto;position:relative;background:var(--cre)}
+/* ---------- vitrine ---------- */
+#vit{position:relative;height:100svh;min-height:720px;max-height:940px;overflow:hidden;background:var(--c);color:var(--k);touch-action:pan-y;user-select:none}
+#toldo{position:absolute;left:0;right:0;top:0;height:88px;z-index:4;filter:drop-shadow(0 6px 5px rgba(43,16,10,.22))}
+#toldo:before{content:"";position:absolute;inset:0 0 20px;background:repeating-linear-gradient(90deg,var(--k) 0 12.5%,var(--cre) 12.5% 25%)}
+#toldo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:21px;background:repeating-linear-gradient(90deg,var(--k) 0 12.5%,var(--cre) 12.5% 25%);-webkit-mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,transparent) 0 0/12.5% 100%;mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,transparent) 0 0/12.5% 100%}
+#cab{position:absolute;left:18px;right:18px;top:104px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+#cab b{font:400 clamp(18px,6vw,23px)/1 SH;white-space:nowrap}
+#sac{min-height:44px;padding:0 16px;border-radius:22px;background:var(--k);color:var(--c);font-weight:700;display:flex;align-items:center;gap:9px}
+#sac svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#roda{position:absolute;left:0;right:0;top:150px;bottom:338px}
+@media(max-height:760px){#toldo{height:56px}#cab{top:66px}#roda{top:112px}}
+.pal{position:absolute;left:0;right:0;top:0;text-align:center;font:400 100px/1 SH;white-space:nowrap;will-change:transform}
+.doce{position:absolute;left:50%;bottom:2px;will-change:transform;aspect-ratio:1}
+.doce img{width:100%;height:100%;display:block;pointer-events:none}
+.som{position:absolute;left:18%;right:18%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(43,12,6,.42),transparent)}
+/* ---------- ficha ---------- */
+#ficha{position:absolute;left:0;right:0;bottom:0;height:314px;background:var(--cre);color:#3b1d12;border-radius:34px 34px 0 0;padding:20px 18px 0;z-index:3}
+#min{position:absolute;left:0;right:0;top:-27px;display:flex;justify-content:center;gap:9px}
+#min button{width:52px;height:52px;border-radius:50%;border:3px solid var(--cre);transition:transform .25s}
+#min button[aria-pressed=true]{transform:scale(1.2);z-index:1}#min img{width:100%;height:100%;display:block;padding:3px}
+#txt{margin-top:22px;display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+#txt h2{font:400 25px/1.05 SH;color:#3b1d12}#txt em{font-style:normal;font-weight:700;white-space:nowrap}
+#txt+p{margin:5px 0 12px;line-height:1.32;min-height:42px}
+.fil{display:flex;gap:7px;margin-bottom:9px}
+.fil button{flex:1;min-height:44px;border-radius:14px;border:2px solid #ecd9c3;font-weight:600;font-size:15px;line-height:1.05;padding:0 4px;background:#fffdf8}
+.fil button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 38%,#fffdf8);border-color:var(--b);color:#3b1d12}
+#acao{display:flex;gap:9px}
+#qt{display:flex;align-items:center;border:2px solid #ecd9c3;border-radius:27px;background:#fffdf8}#qt button{width:44px;height:50px;font-size:25px;font-weight:600}#qt b{min-width:20px;text-align:center;font-size:18px}
+#por{flex:1;height:54px;border-radius:27px;background:var(--b);color:var(--bt);font-weight:700;font-size:18px;transition:transform .15s}#por:active{transform:scale(.97)}
+/* ---------- lista ---------- */
+#tudo{padding:44px 18px 12px}
+h3{font:400 38px/1 SH;margin-bottom:18px}
+.it{display:grid;grid-template-columns:104px 1fr;align-items:center;width:100%;text-align:left;border-radius:26px;margin-bottom:12px;min-height:112px;padding:6px 18px 6px 6px}
+.it img{width:100px;height:100px;display:block}.it b{display:block;font:400 25px/1.05 SH}.it span{display:block;line-height:1.25;margin-top:5px}
+#casa{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:28px 18px 44px}#casa b{display:block;font:400 22px/1.1 SH;margin-bottom:6px}
+footer{background:#3b1d12;color:#ffe9cf;text-align:center;padding:32px 24px 36px;font-size:15px}footer img{width:150px;display:block;margin:0 auto 12px}
+/* ---------- sacola ---------- */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,480px);max-width:none;max-height:92svh;background:var(--cre);color:#3b1d12;border-radius:30px 30px 0 0}
+dialog::backdrop{background:rgba(43,16,10,.6)}dialog[open]{animation:sobe .35s cubic-bezier(.2,.8,.3,1)}@keyframes sobe{from{transform:translateY(100%)}}
+#dd h3{outline:0}
+.dd{padding:28px 18px 26px}.dd h3{font-size:33px;margin-bottom:12px}
+.li{display:grid;grid-template-columns:58px 1fr 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid #f1e0cb}
+.li i{border-radius:18px;height:58px;display:block}.li img{width:58px;height:58px;display:block}.li b{display:block;font-weight:700}.li span{font-size:15px;display:block;line-height:1.25}.li button{width:44px;height:44px;font-size:24px}
+.dd label{display:block;font-weight:600;margin:14px 0 6px}.dd input{width:100%;height:50px;border-radius:14px;border:2px solid #ecd9c3;background:#fffdf8;font:400 17px FI;padding:0 14px;color:inherit}
+.dd .fil{margin:12px 0 0}.zap{width:100%;min-height:56px;border-radius:28px;background:#14713f;color:#fff;font-weight:700;font-size:18px;margin-top:16px}.fe{width:100%;min-height:48px;font-weight:600;margin-top:4px}
+.dd small{display:block;font-size:14px;line-height:1.35;margin-top:10px;color:#75503c}
+.bal{white-space:pre-wrap;background:#dcf5c9;border-radius:18px 18px 4px 18px;padding:14px 16px;overflow-wrap:anywhere;box-shadow:0 2px 0 #bfdca9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+footer .quero{display:block;width:max-content;margin:18px auto 0;padding:13px 30px;border-radius:30px;background:#C9431F;color:#fff;font-weight:600;font-size:19px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="vit" aria-label="Vitrine de produtos">
+  <div id="toldo"></div>
+  <div id="cab"><b id="loja"></b><button id="sac" aria-label="Abrir a sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg><span id="n">0</span></button></div>
+  <div id="roda"></div>
+  <div id="ficha"><div id="min"></div><div id="txt"><h2 id="nome"></h2><em id="preco"></em></div><p id="desc"></p><div class="fil" id="tam"></div><div class="fil" id="ext"></div>
+  <div id="acao"><div id="qt"><button data-q="-1" aria-label="Diminuir">−</button><b id="q">1</b><button data-q="1" aria-label="Aumentar">+</button></div><button id="por">Pôr na sacola</button></div></div>
+</section>
+<section id="tudo"><h3>Tudo da casa</h3><div id="lista"></div></section>
+<section id="casa"></section>
+<footer><img src="i/logo.png" alt="Origem, estúdio criativo">Modelo Doçura de Quintal. Loja, produtos e endereço fictícios.<a class="quero" href="https://wa.me/5574981383865?text=Ol%C3%A1%21%20Vi%20o%20modelo%20do%20card%C3%A1pio-site%20Do%C3%A7ura%20de%20Quintal%20no%20site%20da%20Origem%20e%20quero%20um%20parecido%20para%20mim." target="_blank" rel="noopener">Quero um assim</a></footer>
+</div>
+<dialog id="dlg"><div class="dd" id="dd"></div></dialog>
+<script>
+{
+/* ===== TROQUE AQUI OS DADOS DA CLIENTE =====
+   preco: escreva o valor entre aspas (exemplo do formato: 'R$ 00') ou deixe '' para combinar no WhatsApp */
+const C={
+  loja:'Doçura de Quintal',
+  whatsapp:'', /* só números, com 55 e DDD. Vazio = demonstração */
+  horario:'Terça a domingo<br>das 14h às 20h',
+  endereco:'Rua do Coreto, 45<br>ao lado da praça',
+  produtos:[
+   {foto:'donut',grande:'Donut',nome:'Donut de morango',desc:'Massa fofinha, cobertura de morango e granulado colorido.',cor:'#f4a9b8',tinta:'#6d1230',preco:'',tam:['Unidade','Caixa com 4','Caixa com 6'],ext:['Recheio de creme','Mais granulado']},
+   {foto:'cupcake',grande:'Cupcake',nome:'Cupcake de pistache',desc:'Bolinho de baunilha, creme de pistache e cereja no topo.',cor:'#c3d795',tinta:'#2f4315',preco:'',tam:['Unidade','Caixa com 4','Caixa com 6'],ext:['Recheio surpresa','Vela de parabéns']},
+   {foto:'shake',grande:'Shake',nome:'Milkshake de caramelo',desc:'Sorvete batido, chantili e calda de caramelo feita na casa.',cor:'#e5ad69',tinta:'#5a2c0a',preco:'',tam:['300 ml','500 ml','700 ml'],ext:['Mais calda','Chantili extra']},
+   {foto:'casquinha',grande:'Sorvete',nome:'Casquinha de manga',desc:'Uma bola de manga, uma de creme e calda por cima.',cor:'#ffcb45',tinta:'#7a2b00',preco:'',tam:['2 bolas','3 bolas','4 bolas'],ext:['Canudo de biscoito','Castanha']},
+   {foto:'bolo',grande:'Bolo',nome:'Bolo de chocolate',desc:'Três camadas molhadinhas, recheio de creme e ganache.',cor:'#7a4630',tinta:'#ffe3c8',preco:'',tam:['Fatia','Meio bolo','Bolo inteiro'],ext:['Mais ganache','Morangos']}
+  ]
+};
+const $=i=>document.getElementById(i),P=C.produtos,N=P.length,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mis=(a,b,t)=>{a=rgb(a);b=rgb(b);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`};
+let x=0,T=0,at=-1,esc=P.map(()=>({t:0,e:new Set(),q:1})),sacola=[],manual=false;
+$('loja').textContent=C.loja;
+$('roda').innerHTML=P.map(p=>`<div class="pal" aria-hidden="true"><span>${p.grande}</span></div>`).join('')+P.map(p=>`<div class="doce"><div class="som"></div><img src="i/${p.foto}.webp" alt="${p.nome}" draggable="false"></div>`).join('');
+const pal=[...document.querySelectorAll('.pal')],doc=[...document.querySelectorAll('.doce')];
+$('min').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-label="${p.nome}" style="background:${p.cor}"><img src="i/${p.foto}.webp" alt=""></button>`).join('');
+$('lista').innerHTML=P.map((p,i)=>`<button class="it" data-i="${i}" style="background:${p.cor};color:${p.tinta}"><img src="i/${p.foto}.webp" alt="" loading="lazy"><span style="margin:0"><b>${p.nome}</b><span>${p.desc}</span></span></button>`).join('');
+$('casa').innerHTML=`<p><b>Aberto</b>${C.horario}</p><p><b>Onde fica</b>${C.endereco}</p>`;
+/* o nome fica inteiro à vista: o doce ocupa só o espaço que sobra embaixo dele */
+const cx=document.createElement('canvas').getContext('2d');
+function mede(){const W=$('vit').clientWidth,H=$('roda').clientHeight;pal.forEach((e,i)=>{cx.font='100px SH';const m=cx.measureText(P[i].grande),al=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  const f=Math.min(150,100*(W-30)/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight),H*.36/al*100),k=f/100,base=(100-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;
+  e.style.fontSize=f+'px';e.style.top=(8-(base-m.actualBoundingBoxAscent)*k)+'px';doc[i].style.height=Math.min(380,H-8-al*k-12)+'px'});cena()}
+function ficha(i){
+  if(i===at)return;at=i;const p=P[i];$('nome').textContent=p.nome;$('preco').textContent=p.preco;$('desc').textContent=p.desc;
+  [...$('min').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));opc();
+}
+function opc(){const p=P[at],e=esc[at];
+  $('tam').innerHTML=p.tam.map((t,i)=>`<button data-t="${i}" aria-pressed="${e.t===i}">${t}</button>`).join('');
+  $('ext').innerHTML=p.ext.map((t,i)=>`<button data-e="${i}" aria-pressed="${e.e.has(i)}">${e.e.has(i)?'✓ ':'+ '}${t}</button>`).join('');$('q').textContent=e.q}
+function cena(){
+  const a=cl(Math.floor(x),0,N-1),b=cl(a+1,0,N-1),t=cl(x-a,0,1),W=$('vit').clientWidth,r=document.documentElement.style;
+  const bt=p=>rgb(p.cor)[0]<rgb(p.tinta)[0]&&rgb(p.cor)[1]<rgb(p.tinta)[1]?[p.cor,p.tinta]:[p.tinta,p.cor];
+  r.setProperty('--b',mis(bt(P[a])[0],bt(P[b])[0],t));r.setProperty('--bt',mis(bt(P[a])[1],bt(P[b])[1],t));r.setProperty('--c',mis(P[a].cor,P[b].cor,t));r.setProperty('--k',mis(P[a].tinta,P[b].tinta,t));
+  P.forEach((_,i)=>{const d=i-x,v=Math.abs(d)<1;pal[i].style.visibility=doc[i].style.visibility=v?'visible':'hidden';if(!v)return;
+    pal[i].style.transform=`translateX(${d*W*1.25}px)`;
+    doc[i].style.transform=`translateX(calc(-50% + ${d*W}px))`;
+    doc[i].lastChild.style.transform=`translateY(${Math.sin(T*1.7)*3-1}px) rotate(${d*30+Math.sin(T*1.1)*1.2}deg)`;
+    doc[i].firstChild.style.transform=`scale(${1-Math.sin(T*1.7)*.06})`});
+  ficha(cl(Math.round(x),0,N-1));
+}
+window.setX=v=>{manual=true;x=v;cena()};window.setT=t=>{manual=true;T=t;cena()};
+let an=0;
+function vai(i){i=cl(i,0,N-1);cancelAnimationFrame(an);const x0=x,t0=performance.now(),D=calmo?1:620;(function f(t){const u=cl((t-t0)/D,0,1);x=x0+(i-x0)*(1-Math.pow(1-u,3));cena();if(u<1)an=requestAnimationFrame(f)})(t0)}
+if(!calmo)(function f(t){if(manual)return;T=t/1000;if(scrollY<innerHeight&&!document.hidden)cena();requestAnimationFrame(f)})(0);
+let ini=null;
+$('roda').addEventListener('pointerdown',e=>{cancelAnimationFrame(an);ini={x:e.clientX,v:x};$('roda').setPointerCapture(e.pointerId)});
+$('roda').addEventListener('pointermove',e=>{if(!ini)return;x=cl(ini.v-(e.clientX-ini.x)/$('vit').clientWidth*1.15,-.15,N-.85);cena()});
+const fim=e=>{if(!ini)return;const d=x-ini.v;vai(Math.abs(d)>.12?Math.round(ini.v)+Math.sign(d):Math.round(ini.v));ini=null};
+$('roda').addEventListener('pointerup',fim);$('roda').addEventListener('pointercancel',fim);
+addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowRight')vai(Math.round(x)+1);if(e.key==='ArrowLeft')vai(Math.round(x)-1)});
+/* ---------- sacola e pedido ---------- */
+const linha=s=>P[s.i].nome+' · '+P[s.i].tam[s.t]+(s.e.length?' · '+s.e.map(j=>P[s.i].ext[j].toLowerCase()).join(', '):'');
+const conta=()=>{$('n').textContent=sacola.reduce((a,s)=>a+s.q,0)};
+let modo='Retirar na loja',quem='';
+function abre(){
+  $('dd').innerHTML=sacola.length?`<h3>A sua sacola</h3>${sacola.map((s,k)=>`<div class="li"><i style="background:${P[s.i].cor}"><img src="i/${P[s.i].foto}.webp" alt=""></i><div><b>${s.q} × ${P[s.i].nome}</b><span>${P[s.i].tam[s.t]}${s.e.length?', '+s.e.map(j=>P[s.i].ext[j].toLowerCase()).join(', '):''}</span></div><button data-x="${k}" aria-label="Tirar da sacola">×</button></div>`).join('')}
+  <div class="fil">${['Retirar na loja','Receber em casa'].map(m=>`<button data-m="${m}" aria-pressed="${m===modo}">${m}</button>`).join('')}</div>
+  <label for="quem">Seu nome</label><input id="quem" autocomplete="name"><button class="zap" id="zap">Fazer pedido no WhatsApp</button><button class="fe">Escolher mais</button><small>${P.some(p=>p.preco)?'':'O valor e o prazo são confirmados pela loja no WhatsApp.'}</small>`
+  :`<h3>Sacola vazia</h3><p>Escolha um doce, toque em “Pôr na sacola” e ele aparece aqui.</p><button class="fe">Ver os doces</button>`;
+  if($('quem')){$('quem').value=quem;$('quem').oninput=e=>quem=e.target.value}
+  if(!$('dlg').open)$('dlg').showModal();const h=document.querySelector('#dd h3');h.tabIndex=-1;h.focus({preventScroll:true});
+}
+const recado=()=>`Olá, ${C.loja}! Quero fazer um pedido:\n\n${sacola.map(s=>`${s.q}x ${linha(s)}`).join('\n')}\n\n${modo}${quem.trim()?'\nNome: '+quem.trim():''}`;
+document.addEventListener('click',e=>{
+  if(e.target===$('dlg'))return $('dlg').close();const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=esc[at];
+  if(d.i){vai(+d.i);if(b.className==='it')scrollTo(0,0)}
+  else if(d.t){s.t=+d.t;opc()}
+  else if(d.e){s.e.has(+d.e)?s.e.delete(+d.e):s.e.add(+d.e);opc()}
+  else if(d.q){s.q=cl(s.q+ +d.q,1,20);opc()}
+  else if(b.id==='por'){const n={i:at,t:s.t,e:[...s.e].sort(),q:s.q},j=sacola.find(o=>o.i===n.i&&o.t===n.t&&o.e.join()===n.e.join());j?j.q+=n.q:sacola.push(n);esc[at]={t:0,e:new Set(),q:1};opc();conta();b.textContent='Na sacola!';setTimeout(()=>b.textContent='Pôr na sacola',1300)}
+  else if(b.id==='sac')abre();
+  else if(d.x){sacola.splice(+d.x,1);conta();abre()}
+  else if(d.m){modo=d.m;abre()}
+  else if(b.className==='fe')$('dlg').close();
+  else if(b.id==='zap'){
+    if(C.whatsapp)return void open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(recado())}`,'_blank','noopener');
+    $('dd').innerHTML='<h3>Pedido pronto</h3><div class="bal"></div><button class="fe">Voltar para a vitrine</button><small>Demonstração: nada foi enviado. No cardápio da sua loja, o WhatsApp abre com este recado já escrito.</small>';document.querySelector('.bal').textContent=recado()}
+});
+addEventListener('resize',mede);mede();document.fonts.load('100px SH').then(mede);
+}
+</script>
+</body></html>

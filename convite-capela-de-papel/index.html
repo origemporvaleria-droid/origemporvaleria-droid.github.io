@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capela de Papel · convite de casamento</title>
+<meta name="description" content="Toque no lacre e veja a capela se levantar. Modelo fictício da Origem Estúdio Criativo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Origem Estúdio Criativo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Capela de Papel · convite de casamento">
+<meta property="og:description" content="Toque no lacre e veja a capela se levantar. Modelo fictício da Origem Estúdio Criativo.">
+<meta property="og:url" content="https://origemporvaleria-droid.github.io/convite-capela-de-papel/">
+<meta property="og:image" content="https://origemporvaleria-droid.github.io/convite-capela-de-papel/capinha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9c5a34">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:GV;src:url(f/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:IT;src:url(f/italiana-latin-400-normal.woff2)}
+@font-face{font-family:CG;font-weight:400;src:url(f/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:CG;font-weight:600;src:url(f/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:400;font-style:italic;src:url(f/cormorant-garamond-latin-500-italic.woff2)}
+:root{color-scheme:light;--ink:#4a2a18;--ter:#9c5a34;--gold:#a8813f;--cre:#fbf1de}
+*{box-sizing:border-box;margin:0}
+html{background:#cfa36c}
+body{font:400 20px/1.35 CG,Georgia,serif;font-feature-settings:'lnum';color:var(--ink);background:#e3d2b9 url(i/linho.jpg) 0 0/900px;overflow-x:clip}
+body.fechado{overflow:hidden;height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--ter);outline-offset:3px}
+.wrap{max-width:480px;margin:auto;position:relative}
+/* ---------- cena do cartao ---------- */
+#cena{position:relative;height:100svh;min-height:600px;overflow:hidden}
+#cena .ramo{position:absolute;width:430px;pointer-events:none;filter:drop-shadow(-6px 10px 9px rgba(43,26,18,.4))}
+#cena .r1{right:-190px;bottom:-60px;transform:rotate(-38deg)}#cena .r2{left:-215px;top:-70px;transform:rotate(138deg)}
+#luz{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,248,232,.5),transparent 45%,rgba(43,26,18,.25));pointer-events:none}
+#palco{position:absolute;left:50%;top:50%;width:340px;height:0;margin-left:-170px;perspective:1500px;perspective-origin:50% -80px}
+#card,#card *{transform-style:preserve-3d}
+#card{position:absolute;left:0;top:0;width:340px;height:430px;transform-origin:50% 0;will-change:transform}
+.pl{position:absolute;left:0;width:340px;transform-origin:50% 0;will-change:transform}
+.fc,.fc *{transform-style:flat!important}.fc{position:absolute;inset:0;background-size:100% 100%;backface-visibility:hidden}
+.in{transform:rotateX(180deg)}
+.lay .fc{backface-visibility:visible}
+#chao{position:absolute;inset:0;background:url(i/floor.webp) 0 0/100% 100%;box-shadow:0 10px 26px rgba(43,26,18,.5)}
+.sb{position:absolute;left:0;width:340px;height:34px;pointer-events:none;background:radial-gradient(50% 100% at 50% 0,rgba(43,26,18,.5),transparent)}
+#nomes,#mono{backface-visibility:hidden}#nomes{position:absolute;left:0;right:0;top:26px;text-align:center;transform:none!important}
+#nomes b{display:block;font:400 45px/1.05 GV;color:#84471f;text-shadow:0 1px 0 #fff7e6}
+#nomes span{font:600 13px/1 CG;letter-spacing:.16em;color:#7a4d2b}
+#lacre{position:absolute;left:50%;top:392px;width:104px;height:104px;margin:-52px;z-index:3;transform:translateZ(3px)}
+#lacre img{width:100%;display:block;filter:drop-shadow(0 6px 7px rgba(43,26,18,.4))}
+#mono{position:absolute;left:98px;width:144px;top:140px;text-align:center;color:#7c4425;transform:none}
+#mono i{display:block;font:italic 400 15px/1.2 CG}#mono b{display:block;font:400 41px/1 GV;margin:10px 0 0}#mono em{font:400 30px/1 GV;display:block;margin:2px 0 0;color:#b07f49}
+#mono small{display:block;font:600 14px/1.2 CG;margin-top:16px}
+#dica,#desce{position:absolute;left:0;right:0;text-align:center;font:italic 400 21px/1.2 CG;color:#5a3420}
+#dica{bottom:max(26px,calc(50svh - 285px))}#desce{bottom:20px;opacity:0}
+#desce svg{display:block;margin:4px auto 0;animation:pulo 1.6s ease-in-out infinite}
+@keyframes pulo{50%{transform:translateY(6px)}}
+/* ---------- papel do convite ---------- */
+#conv{background:var(--cre);position:relative;padding:62px 28px 40px;text-align:center;box-shadow:0 -10px 30px rgba(43,26,18,.3);background-image:linear-gradient(90deg,rgba(168,129,63,.1),transparent 8% 92%,rgba(168,129,63,.1))}
+#conv:before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 10px 14px,var(--cre) 10.5px,transparent 11px) 0 0/20px 14px}
+h1{font:400 60px/.98 GV;color:var(--ter);margin:16px 0 18px}h1 i{font-style:normal;color:var(--gold);font-size:44px;display:block;line-height:.95}
+h2{font:400 42px/1 GV;color:var(--ter);margin:58px 0 14px}
+.data{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:26px 0 8px;font-weight:600}
+.data span{border-block:1.5px solid #cfa36c;padding:9px 0}.data b{font:600 74px/.8 CG;color:var(--ter)}
+#cont{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:26px}
+#cont div{background:#f3e2c3;border-radius:40px 40px 6px 6px;padding:20px 0 10px;font-size:16px}#cont b{display:block;font:600 33px/1 CG;color:var(--ter)}
+.bts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.bts button{background:var(--ter);color:#fff4e0;border-radius:90px 90px 10px 10px;padding:32px 8px 18px;font-weight:600;font-size:19px;line-height:1.1;box-shadow:inset 0 0 0 5px var(--ter),inset 0 0 0 6px #e3bd86,0 7px 14px rgba(74,42,24,.28);transition:transform .2s}
+.bts button:active{transform:scale(.97)}.bts svg{display:block;margin:0 auto 10px;width:38px;stroke:#f3d9a6;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+ol{list-style:none;padding:0;margin:0 auto;max-width:300px;text-align:left}
+ol li{display:grid;grid-template-columns:74px 1fr;gap:18px;padding:0 0 24px;position:relative}
+ol li:before{content:"";position:absolute;left:82px;top:14px;bottom:-14px;width:1.5px;background:#dcb98a}ol li:last-child:before{display:none}
+ol li:after{content:"";position:absolute;left:77px;top:8px;width:11px;height:11px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 3px var(--cre)}
+ol b{font:600 23px/1.2 CG;color:var(--ter);text-align:right;padding-right:10px}ol span{padding-left:12px}ol strong{display:block;font-weight:600;font-size:21px}
+footer{margin:54px -28px -40px;padding:30px 28px 34px;background:var(--ter);color:#fbe9cd;font-size:18px}footer img{width:150px;display:block;margin:0 auto 12px}
+dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,480px);max-width:none;background:var(--cre);color:var(--ink);border-radius:26px 26px 0 0;text-align:center;box-shadow:0 -12px 40px rgba(43,26,18,.5)}
+dialog::backdrop{background:rgba(43,26,18,.55)}dialog[open]{animation:sobe .4s cubic-bezier(.2,.8,.3,1)}@keyframes sobe{from{transform:translateY(100%)}}
+.dd{padding:30px 26px 34px}.dd h3{font:400 42px/1 GV;color:var(--ter);margin-bottom:12px}.dd p{margin-bottom:12px}
+.dd input{width:100%;font:400 19px CG;padding:13px 16px;border:1.5px solid #cfa36c;border-radius:12px;background:#fffaf0;color:var(--ink);margin-bottom:12px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.op button,.cta,.fe{min-height:50px;border-radius:26px;border:1.5px solid #cfa36c;font-weight:600;width:100%}
+.op [aria-pressed=true]{background:#f0d9ae;border-color:var(--ter)}.cta{background:var(--ter);border-color:var(--ter);color:#fff4e0}.fe{border:0;margin-top:6px}
+.dd small{font-size:16px;color:#7a5a42;display:block;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+footer .quero{display:block;width:max-content;margin:18px auto 0;padding:13px 30px;border-radius:30px;background:#C9431F;color:#fff;font-weight:600;font-size:19px;text-decoration:none}
+</style>
+</head>
+<body class="fechado">
+<div class="wrap">
+<section id="cena">
+  <img class="ramo r2" src="i/ramo.webp" alt=""><img class="ramo r1" src="i/ramo.webp" alt="">
+  <div id="palco"><div id="card">
+    <div id="chao"></div>
+    <div id="camadas"></div>
+    <div class="pl" id="parede" style="top:0;height:430px">
+      <div class="fc" style="background-image:url(i/cover.webp)"><div id="mono"></div></div>
+      <div class="fc in" style="background-image:url(i/wall.webp)"><div id="nomes"></div></div>
+      <button id="lacre" aria-label="Tocar no lacre para abrir o convite"><img src="i/seal.png" alt=""></button>
+    </div>
+  </div></div>
+  <div id="luz"></div>
+  <p id="dica">Toque no lacre para abrir</p>
+  <p id="desce">Role para ver o convite<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l9 8 9-8"/></svg></p>
+</section>
+<main id="conv"></main>
+</div>
+<dialog id="dlg"><div class="dd" id="dd"></div></dialog>
+<script>
+{
+/* ===== TROQUE AQUI OS DADOS DA CLIENTE ===== */
+const C={
+  um:'Cecília',dois:'Tomé',
+  frase:'“Onde houver amor, aí estará a nossa casa.”',
+  pais:'Com a bênção de nossas famílias, convidamos você para celebrar o nosso casamento',
+  quando:'2027-08-14T16:30',semana:'Sábado',dia:'14',mes:'Agosto',ano:'2027',hora:'16h30',
+  local:'Capela do Alto',endereco:'Estrada das Oliveiras, 200',
+  roteiro:[['16h30','Cerimônia','Na capela, ao pôr do sol'],['18h','Recepção','No terreiro, com música ao vivo'],['19h30','Jantar','Comida de festa'],['21h','Baile','Até a última música']],
+  traje:'Esporte fino, em tons de terra. O chão é de grama, então prefira salto grosso.',
+  presente:'A sua presença já é o nosso presente. Se quiser nos ajudar na lua de mel, use a chave Pix da lista.'
+};
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+/* camadas: arquivo, distancia da dobra, altura */
+const L=[['hills',62,200],['ipes',112,270],['chapel',182,240],['cactos',246,180],['front',318,112]];
+$('camadas').innerHTML=L.map(([n,d,h])=>`<div class="sb" style="top:${d}px"></div><div class="pl lay" style="top:${d}px;height:${h}px"><div class="fc in" style="background-image:url(i/${n}.webp)"></div></div>`).join('');
+const lay=[...document.querySelectorAll('.lay')],sbs=[...document.querySelectorAll('.sb')];
+$('nomes').innerHTML=`<b>${C.um} &amp; ${C.dois}</b><span>${C.dia} · 08 · ${C.ano}</span>`;
+$('mono').innerHTML=`<i>Você recebeu<br>um convite de</i><b>${C.um}</b><em>&amp;</em><b style="margin:0">${C.dois}</b><small>${C.dia} de ${C.mes.toLowerCase()}</small>`;
+let p=0,mx=0,my=0;
+function cena(){
+  const W=Math.min(innerWidth,480),H=$('cena').clientHeight,s=Math.min(W/390,H/760);
+  const q=cl((p-.08)/.72),e=sm(q),bal=p>.8?Math.sin((p-.8)*40)*Math.exp(-(p-.8)*18)*3:0;
+  const a=e*101+bal,cam=mix(0,59,sm(cl((p-.05)/.75))),z=mix(1.03,.94,e);
+  $('card').style.transform=`translateY(${mix(-222,78,e)*s}px) scale(${s*z}) rotateX(${cam+my*4*e}deg) rotateY(${mx*7*e}deg)`;
+  $('parede').style.transform=`translateZ(1px) rotateX(${a}deg)`;
+  lay.forEach((l,i)=>{l.style.transform=`rotateX(${cl(a-1.5+bal*(i+1)*.5,0,120)}deg)`;l.style.visibility=a>3?'visible':'hidden'});
+  sbs.forEach(b=>b.style.opacity=e*.75);
+  const k=cl(p/.1);$('lacre').style.transform=`translateZ(${3+k*30}px) scale(${1+k*.25})`;$('lacre').style.opacity=1-k;$('lacre').style.visibility=k<1?'visible':'hidden';
+  $('dica').style.opacity=1-cl(p*8);$('desce').style.opacity=cl((p-.9)*10);
+}
+window.setP=v=>{p=v;cena()};
+function abrir(){
+  if(p)return;const t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:3400;
+  (function f(t){p=cl((t-t0)/D,0.0001);cena();if(p<1)requestAnimationFrame(f);else document.body.classList.remove('fechado')})(t0);
+}
+$('lacre').onclick=abrir;
+addEventListener('pointermove',e=>{if(p<1)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;cena()});
+addEventListener('resize',cena);cena();
+/* ---------- convite ---------- */
+const ic={ok:'<path d="M3 20c0-4 3-6.500 6.500-6.500 2 0 3.700.7 5 2M14 19l2.500 2.500L22 16"/><circle cx="9.500" cy="8" r="3.700"/>',map:'<path d="M12 22s7-6.700 7-12.200a7 7 0 1 0-14 0C5 15.300 12 22 12 22z"/><circle cx="12" cy="9.700" r="2.600"/>',tr:'<path d="M9 3l3 3 3-3M9 3L4 6v15h16V6l-5-3M12 6v15"/>',gift:'<path d="M3.500 9h17v4h-17zM5 13v8h14v-8M12 9v12M12 9C9 9 6.500 7.500 7.500 5S11 5 12 9c1-4 3.500-6.500 4.500-4S15 9 12 9"/>'};
+const bt=(k,i,t)=>`<button data-k="${k}"><svg viewBox="0 0 24 24">${ic[i]}</svg>${t}</button>`;
+$('conv').innerHTML=`<p><i>${C.frase}</i></p><h1>${C.um}<i>&amp;</i>${C.dois}</h1><p>${C.pais}</p>
+<div class="data"><span>${C.semana}<br>às ${C.hora}</span><b>${C.dia}</b><span>${C.mes}<br>${C.ano}</span></div><p>${C.local}</p>
+<div id="cont"></div><div class="bts">${bt('ok','ok','Confirmar<br>presença')}${bt('map','map','Como<br>chegar')}${bt('tr','tr','Traje<br>da festa')}${bt('gift','gift','Lista de<br>presentes')}</div>
+<h2>O nosso dia</h2><ol>${C.roteiro.map(r=>`<li><b>${r[0]}</b><span><strong>${r[1]}</strong>${r[2]}</span></li>`).join('')}</ol>
+<footer><img src="i/logo.png" alt="Origem, estúdio criativo">Modelo Capela de Papel. Nomes, data e local fictícios.<a class="quero" href="https://wa.me/5574981383865?text=Ol%C3%A1%21%20Vi%20o%20modelo%20do%20convite%20Capela%20de%20Papel%20no%20site%20da%20Origem%20e%20quero%20um%20parecido%20para%20mim." target="_blank" rel="noopener">Quero um assim</a></footer>`;
+const tic=()=>{const d=Math.max(0,new Date(C.quando)-Date.now())/1e3,v=[[d/86400,'dias'],[d/3600%24,'horas'],[d/60%60,'min'],[d%60,'seg']];$('cont').innerHTML=v.map(([n,t])=>`<div><b>${Math.floor(n)}</b>${t}</div>`).join('')};tic();setInterval(tic,1000);
+const fe='<button class="fe">Fechar</button>',D={
+ ok:`<h3>Você vem?</h3><p>${C.um} e ${C.dois} esperam por você</p><input id="nome" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name"><div class="op"><button data-s="1" aria-pressed="true">Vou, com alegria</button><button data-s="0" aria-pressed="false">Não vou poder</button></div><button class="cta" id="env">Confirmar</button>${fe}<small>Demonstração: a resposta não é enviada.</small>`,
+ map:`<h3>${C.local}</h3><p>${C.endereco}</p><p>No convite da cliente, este botão abre o mapa com o caminho até a festa.</p>${fe}`,
+ tr:`<h3>Traje da festa</h3><p>${C.traje}</p>${fe}`,gift:`<h3>Presentes</h3><p>${C.presente}</p>${fe}`};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(e.target===$('dlg'))return $('dlg').close();if(!b)return;
+ if(b.dataset.k){$('dd').innerHTML=D[b.dataset.k];$('dlg').showModal()}
+ else if(b.className==='fe')$('dlg').close();
+ else if(b.dataset.s)b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ else if(b.id==='env'){const sim=document.querySelector('[data-s="1"]').getAttribute('aria-pressed')==='true',n=$('nome').value.trim();$('dd').innerHTML=`<h3>${sim?'Até o grande dia!':'Vamos sentir a sua falta'}</h3><p id="ag"></p>${fe}<small>Demonstração: a resposta não é enviada.</small>`;$('ag').textContent=(n?n+', a':'A')+' sua resposta foi registrada.'}
+});
+}
+</script>
+</body></html>

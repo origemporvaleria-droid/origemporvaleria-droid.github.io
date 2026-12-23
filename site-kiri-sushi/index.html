@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiri Sushi · site de restaurante de sushi</title>
+<meta name="description" content="O niguiri se abre no ar, a faca corta a tela e a cliente escolhe o lugar no balcão. Modelo fictício da Origem Estúdio Criativo.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Origem Estúdio Criativo"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Kiri Sushi · site de restaurante de sushi"><meta property="og:description" content="O niguiri se abre no ar, a faca corta a tela e a cliente escolhe o lugar no balcão. Modelo fictício da Origem Estúdio Criativo."><meta property="og:url" content="https://origemporvaleria-droid.github.io/site-kiri-sushi/">
+<meta property="og:image" content="https://origemporvaleria-droid.github.io/site-kiri-sushi/capinha.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140907">
+<style>
+@font-face{font-family:BS;src:url(f/bs900.woff2);font-weight:900;font-display:block}
+@font-face{font-family:SG;src:url(f/sg.woff2);font-weight:400 900;font-display:swap}
+:root{color-scheme:light;--no:#140907;--ar:#f6f0e6;--sa:#ee4a1f;--ti:#1b0f0b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--no)}
+body{margin:0;background:var(--no);color:var(--ar);font:400 17px/1.5 SG,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.g{font-family:BS,Impact,sans-serif;font-weight:900;line-height:.86;margin:0;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffc9a6;outline-offset:3px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:4px;background:var(--sa);color:#1b0702;font-weight:700;text-decoration:none;transition:transform .2s,background .2s;clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,0 100%)}.bt:active{transform:scale(.97)}.bt.c{background:var(--ar);color:var(--ti)}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;color:var(--ar);pointer-events:none;transition:color .3s,background .3s}header>*{pointer-events:auto}
+.lg{font:900 32px/1 BS;text-decoration:none;color:inherit;letter-spacing:.02em}
+nav{display:none}nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 0}
+#sac{min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:4px;font-weight:700}
+#pal{position:relative}#ce{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--no)}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.tx{position:absolute;left:18px;right:18px;bottom:calc(24px + env(safe-area-inset-bottom));opacity:0;visibility:hidden}
+#ini h1{font-size:clamp(46px,14.200vw,64px)}#ini p{margin:12px 0 18px;max-width:23em}#ini .l{display:flex;gap:10px;flex-wrap:wrap}
+.et{position:absolute;opacity:0;font-size:15px;line-height:1.35;width:150px}.et b{display:block;font:900 30px/.95 BS;text-transform:uppercase;margin-bottom:3px}
+.mu h2{font-size:clamp(30px,8.6vw,38px);line-height:.95}.mu p{margin:7px 0 16px;max-width:24em;min-height:3em}
+#tr{position:absolute;right:14px;bottom:calc(29px + env(safe-area-inset-bottom));display:flex;opacity:0;transition:opacity .3s}#tr button{width:22px;height:44px;display:grid;place-items:center}#tr i{display:block;width:4px;height:22px;background:currentColor;opacity:.4;transform:skewX(-14deg);transition:.3s}#tr .o i{opacity:1;height:30px;width:6px}
+section{position:relative;padding:92px 18px}.w{max-width:1240px;margin:auto}
+#car{overflow:clip;background:var(--ar);color:var(--ti);clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);margin-top:-7vw;padding-top:calc(92px + 7vw);z-index:2}
+#bal h2{line-height:1.0}#car h2,#bal h2,#inf h2{font-size:clamp(64px,19vw,190px)}
+#lis{list-style:none;margin:26px 0 0;padding:0}.it{display:grid;grid-template-columns:116px 1fr 52px;gap:14px;align-items:center;padding:10px 0;border-top:2px solid #1b0f0b1f}.it:last-child{border-bottom:2px solid #1b0f0b1f}.it img{width:132px;max-width:none;margin:-8px 0 -12px -12px;display:block}
+.it h3{font-size:31px;line-height:1.03}.it p{font-size:15px;line-height:1.35;color:#5d473e;margin-top:5px}
+.ad{width:52px;height:52px;border-radius:4px;background:var(--ti);color:var(--ar);font:900 27px/1 BS;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}.ad.o{background:var(--sa);color:#1b0702}
+#gr{display:none}
+#bal{background:var(--no);padding-top:110px}#bal h2{color:var(--ar)}#bal .s{max-width:29em;margin:16px 0 26px;color:#dccabb}
+#mp{position:relative;margin:0 -18px;aspect-ratio:1;overflow:hidden}#mp img{width:100%;height:100%;display:block;object-fit:cover}
+.lu{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:900 clamp(20px,6vw,34px)/1 BS;color:#ffe9d8}.lu::before{content:"";position:absolute;inset:9%;border-radius:50%;border:3px solid #ffd9bd00;transition:.25s}.lu.o{color:#1b0702}.lu.o::before{background:var(--sa);border-color:#ffd9bd;z-index:-1;box-shadow:0 0 0 7px #ee4a1f55,0 0 60px 14px #ee4a1f99}.lu{isolation:isolate}.lu[disabled]{color:#ffe9d855;cursor:default;text-decoration:line-through}
+fieldset{border:0;margin:0 0 22px;padding:0}legend{font-weight:700;margin-bottom:9px;padding:0}.op{display:flex;gap:8px;flex-wrap:wrap}.op button{min-height:48px;padding:0 15px;border:2px solid #f6f0e64d;border-radius:4px;font-weight:600}.op button.o{background:var(--ar);color:var(--ti);border-color:var(--ar)}
+label{display:block;font-weight:700;margin-bottom:16px}input{display:block;width:100%;min-height:52px;margin-top:7px;padding:0 14px;border:2px solid #f6f0e64d;border-radius:4px;background:#ffffff0f;font-size:17px;font-weight:400}
+.ms{white-space:pre-line;margin-top:18px;padding:16px;border-left:0;background:#ffffff14;border-radius:4px}.ms:empty{display:none}
+#fr{padding-top:28px}#qm{font:900 34px/.95 BS;text-transform:uppercase;margin-bottom:22px}
+#inf{background:var(--sa);color:#1b0702;clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);padding-top:calc(80px + 7vw)}#inf .d{display:grid;gap:30px;margin-top:30px}#inf h3{font-size:34px;margin-bottom:8px}
+summary::marker{font-size:.8em}details{border-top:2px solid #1b070240;padding:4px 0}details:last-child{border-bottom:2px solid #1b070240}summary{font-weight:700;padding:14px 0;cursor:pointer;min-height:48px}details p{padding-bottom:16px;max-width:36em}
+footer{padding:44px 18px calc(48px + env(safe-area-inset-bottom));background:var(--no);color:#cbb7a8;font-size:15px}footer .g{font-size:56px;color:var(--ar);margin-bottom:14px}
+dialog{border:0;padding:0;width:min(560px,100%);max-width:none;margin:auto 0 0;max-height:88svh;background:#23120d;color:var(--ar);overflow:auto}dialog::backdrop{background:#0a0403c4}dialog .p{padding:24px 18px calc(24px + env(safe-area-inset-bottom))}dialog h2{font-size:56px;margin-bottom:16px}
+.li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:2px solid #f6f0e626}.li div{display:flex;align-items:center;gap:6px}.li div button{width:44px;height:44px;border:2px solid #f6f0e64d;border-radius:4px;font-weight:700;font-size:20px}.li span{min-width:26px;text-align:center;font-weight:700}
+#fe{position:absolute;right:12px;top:14px;width:48px;height:48px;font-size:30px;line-height:1}
+@media(min-width:900px){dialog{margin:auto}
+ header{padding:20px 44px}.lg{font-size:42px}nav{display:flex;gap:34px;margin-left:auto;margin-right:34px}section{padding:130px 44px}
+ .tx{left:44px;bottom:44px;right:auto;max-width:440px}#ini{max-width:520px}#ini h1{font-size:clamp(60px,5.700vw,100px)}.mu h2{font-size:58px}.et{font-size:17px;width:230px}.et b{font-size:46px}#tr{right:36px;bottom:49px}#tr button{width:28px}
+ #car{padding-top:calc(110px + 7vw)}#car .c{display:grid;grid-template-columns:1.15fr 1fr;gap:70px;margin-top:40px}#lis{margin:0}.it{grid-template-columns:1fr 52px;padding:18px 0}.it img{display:none}.it h3{font-size:54px;transition:transform .25s}.it.v h3{transform:translateX(12px);color:#c93208}.it p{font-size:17px}
+ #gr{display:block;position:sticky;top:12vh;height:76vh}#gr img{position:absolute;inset:0;margin:auto;width:min(118%,690px);max-width:none;opacity:0;transform:scale(.86) rotate(-8deg);transition:opacity .25s,transform .55s cubic-bezier(.2,.9,.25,1)}#gr img.o{opacity:1;transform:none}
+ #bal .c{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;margin-top:20px}#mp{margin:0 0 0 -44px}#fr{padding:0}
+ #inf .d{grid-template-columns:1fr 1fr 1.4fr;gap:60px;margin-top:50px}footer{padding:56px 44px}}
+@media(max-height:700px) and (max-width:899px){.mu p,#ini p{margin:6px 0 10px;min-height:0;font-size:16px;line-height:1.35}.tx .bt{min-height:46px;padding:0 15px;font-size:15px}#ini h1{font-size:40px}.tx{bottom:calc(16px + env(safe-area-inset-bottom))}#tr{bottom:calc(17px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+footer .quero{display:block!important;width:max-content;margin:22px 0 0!important;padding:13px 30px;border-radius:30px;background:#C9431F;color:#fff!important;font-weight:600;font-size:17px;text-decoration:none!important}
+</style></head><body>
+<header id="cab"><a class="lg" href="#pal">KIRI</a><nav><a href="#car">Cardápio</a><a href="#bal">Balcão</a><a href="#inf">Onde fica</a></nav><button id="sac">Pedido</button></header>
+<main>
+<div id="pal"><div id="ce"><canvas id="cv" role="img" aria-label="Niguiri de salmão que se abre em camadas. Depois, uma faca corta a tela e os pratos aparecem um a um."></canvas>
+<div class="tx" id="ini"><h1>Sushi no fio da faca</h1><p>Oito lugares no balcão, e entrega para quem prefere comer em casa.</p><div class="l"><a class="bt" href="#bal">Escolher meu lugar</a><a class="bt c" href="#car">Cardápio</a></div></div>
+<div class="et" id="e0"><b>Salmão</b>Fatia grossa, cortada na hora</div><div class="et" id="e1"><b>Wasabi</b>Só um toque, escondido</div><div class="et" id="e2"><b>Arroz</b>Temperado e ainda morno</div>
+<div id="mus"></div><div id="tr" role="group" aria-label="Pratos"></div></div></div>
+<section id="car"><div class="w"><h2>Cardápio</h2><div class="c"><ul id="lis"></ul><div id="gr" aria-hidden="true"></div></div></div></section>
+<section id="bal"><div class="w"><h2>Seu lugar no balcão</h2><p class="s">São oito bancos em volta do sushiman. Toque nos que você quer guardar.</p><div class="c"><div id="mp"><img src="i/balcao.webp" alt="Balcão em L visto de cima, com oito bancos vermelhos"></div>
+<form id="fr"><p id="qm" aria-live="polite"></p><fieldset><legend>Dia</legend><div class="op" id="di"></div></fieldset><fieldset><legend>Hora</legend><div class="op" id="ho"></div></fieldset><label>Seu nome<input id="nr" autocomplete="given-name" required></label><button class="bt">Reservar pelo WhatsApp</button><p class="ms" id="mr" aria-live="polite"></p></form></div></div></section>
+<section id="inf"><div class="w"><h2>Onde fica</h2><div class="d"><div><h3>A casa</h3><p id="en"></p></div><div><h3>Horário</h3><p id="hr"></p></div><div id="fa"></div></div></div></section></main>
+<footer><div class="w"><p class="g">Kiri</p><p>Kiri quer dizer corte, em japonês. Modelo fictício, com fotos ilustrativas. O restaurante, o endereço e os pratos foram inventados.</p></div><a class="quero" href="https://wa.me/5574981383865?text=Ol%C3%A1%21%20Vi%20o%20modelo%20do%20site%20Kiri%20Sushi%20no%20site%20da%20Origem%20e%20quero%20um%20parecido%20para%20mim." target="_blank" rel="noopener">Quero um assim</a><small style="display:block;margin-top:14px;font-size:13.5px">Feito pela Origem Estúdio Criativo</small></footer>
+<dialog id="dl" aria-label="Seu pedido"><div class="p"><h2>Seu pedido</h2><button id="fe" aria-label="Fechar">×</button><div id="ls"></div><form id="fp"><label>Seu nome<input id="nm" autocomplete="given-name" required></label><label>Endereço para entrega<input id="ed" autocomplete="street-address" required></label><button class="bt">Pedir pelo WhatsApp</button></form><p class="ms" id="mm" aria-live="polite"></p></div></dialog>
+<script>{
+const C={nome:'Kiri Sushi',whatsapp:'',endereco:'Rua das Palmeiras, 120, Centro. Entrega em toda a cidade.',horario:'Terça a domingo, das 18h30 às 22h30.',horas:['18h30','19h','20h','21h'],fechado:1,ocupados:[2,6],
+pratos:[
+['salmao','Niguiri de salmão','Fatia grossa sobre arroz prensado na mão. 2 unidades.','Salmão','#e9451b','#ffeedd'],
+['atum','Niguiri de atum','Corte alto do lombo, sem nada por cima. 2 unidades.','Atum','#a20f2b','#ffdcd6'],
+['camarao','Niguiri de camarão','Cozido, aberto ao meio e servido frio. 2 unidades.','Camarão','#f3a48c','#5a130c'],
+['ovas','Gunkan de ovas','Ovas de salmão que estouram na boca. 2 unidades.','Ovas','#0c4a55','#ffd2ae'],
+['hot','Hot roll','Empanado, com cream cheese e cebolinha. 4 unidades.','Hot roll','#eda91f','#4a1c04'],
+['temaki','Temaki de salmão','Cone de alga com salmão e pepino. 2 unidades.','Temaki','#1f4a30','#e6f0cf'],
+['uramaki','Uramaki de salmão','Salmão, abacate e gergelim por fora. 4 unidades.'],
+['pepino','Hossomaki de pepino','Alga por fora e pepino fresco. 4 unidades.'],
+['sashimi','Sashimi de salmão','Corte grosso sobre nabo ralado. 5 fatias.']],
+faq:[['Posso pedir sem peixe cru?','Pode. O hot roll, o niguiri de camarão e o hossomaki de pepino não levam peixe cru.'],['Tem alergia? Avise antes.','Escreva na mensagem. A cozinha usa peixe, camarão, gergelim, soja e trigo.'],['E se eu me atrasar?','O lugar fica guardado por 15 minutos.']]};
+C.pratos.forEach(p=>p[2]=p[2].replace(/(\d) (?=unid|fat)/,'$1\u00a0'));
+const $=x=>document.getElementById(x),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>(x=cl(x),x*x*(3-2*x)),fx=(x,a,b)=>cl((x-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,M=C.pratos.filter(p=>p[3]),NQ=40,ped={},lug=new Set;
+let W,H,D,gr,cx=$('cv').getContext('2d'),sy=0,alvo=0,mx=0,my=0,t0=performance.now(),man=null,ent=0;
+const cam=s=>{const i=new Image;i.decoding='async';i.src=s;return i},Q=[],P=M.map(p=>cam(`i/${p[0]}.webp`)),fa=cam('i/faca.webp'),ha=cam('i/hashi.webp'),S={};
+Q[0]=cam('q/00.webp');Q[0].addEventListener('load',()=>{for(const p of[4,2,1])for(let k=0;k<NQ;k+=p)Q[k]??=cam(`q/${String(k).padStart(2,'0')}.webp`)});Q[NQ-1]=cam(`q/${NQ-1}.webp`);
+for(const k of['ovas','nori','pepi','gerg','gota'])S[k]=cam(`i/s-${k}.webp`);
+const ok=i=>i&&i.complete&&i.naturalWidth,qd=k=>{for(let d=0;d<NQ;d++){if(ok(Q[k-d]))return Q[k-d];if(ok(Q[k+d]))return Q[k+d]}};
+// ingredientes soltos de cada prato: [figura, x, y (de -1 a 1, a partir do prato), tamanho, giro, profundidade]
+const V=[[['nori',-.94,.40,.24,.8,.6],['gota',.96,.52,.26,1,1.2],['gerg',-.74,.72,.28,2,.9]],[['nori',-.94,.50,.34,.3,1],['gerg',.93,.30,.26,2,.6],['gota',.88,.66,.24,0,1.3]],[['pepi',.94,.55,.30,.4,1],['gerg',-.92,-.32,.26,1,.6],['gota',-.9,.62,.24,.5,1.2]],[['ovas',-.92,.52,.36,0,1.2],['nori',.95,-.30,.27,1,.6],['ovas',.92,.64,.25,2,1]],[['gerg',-.93,.50,.36,0,1.1],['gota',.95,.58,.26,0,1.2],['gerg',.92,-.36,.26,3,.6]],[['pepi',-.94,.52,.33,1.2,1.1],['nori',.93,.6,.30,2,1],['pepi',.95,-.34,.22,.2,.6]]];
+const PI=2.6,PM=1.25,TOT=PI+M.length*PM;               // telas de rolagem: abertura e cada prato
+function mede(){D=Math.min(devicePixelRatio||1,2);W=$('ce').clientWidth;H=$('ce').clientHeight;gr=W>=900;$('cv').width=W*D;$('cv').height=H*D;$('pal').style.height=(TOT*100+100)+'svh'}
+function pal(txt,y,h,cor,larg,x=W/2){cx.font='900 200px BS,Impact';const m=cx.measureText(txt),a=m.actualBoundingBoxAscent;cx.save();cx.translate(x,y);const e=Math.min(larg/m.width,h/a*1.15);cx.scale(e,h/a);cx.fillStyle=cor;cx.textAlign='center';cx.fillText(txt,0,a);cx.restore();return e*m.width}
+function abre(p,t){ // p: 0 fechado, 1 aberto
+ const g=cx.createRadialGradient(W/2,H*.44,0,W/2,H*.44,Math.max(W,H)*.75);g.addColorStop(0,'#8c2410');g.addColorStop(.42,'#3d110a');g.addColorStop(1,'#140907');cx.fillStyle=g;cx.fillRect(-W,-H,3*W,3*H);
+ const e=ss(ent),h=gr?H*.47:H*.245;cx.globalAlpha=e;pal('KIRI',gr?H*.13:H*.115,h,'#f6f0e6',gr?W*.66:W-36,gr?W*.62:W/2);cx.globalAlpha=1;
+ const k=Math.round((1-ent<=0?ss(p):Math.max(ss(p),(1-ss(ent))*.8))*(NQ-1)),i=qd(k);if(i){const L=gr?Math.min(H*.98,W*.66):Math.min(W*1.34,H*.80),y=(gr?H*.63:mix(H*.455,H*.525,p))+Math.sin(t*1.1)*5*(1-p);cx.globalAlpha=cl(ent*3);cx.drawImage(i,(gr?W*.62:W/2)-L/2+mx*10,y-L/2+my*8,L,L);cx.globalAlpha=1}}
+function mundo(n,a,t){ // a: tempo de vida do prato, 0 chega, 1 sai
+ const m=M[n],R=gr?Math.min(H*.78,W*.50):Math.min(W*.98,H*.54),x=gr?W*.62:W/2,y=gr?H*.655:H*.475,c=1-(1-cl(a*3.2))**3;
+ cx.fillStyle=m[4];cx.fillRect(-W,-H,3*W,3*H);const g=cx.createRadialGradient(x,y-R*.2,0,x,y,Math.max(W,H)*.8);g.addColorStop(0,'rgba(255,255,255,.20)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.30)');cx.fillStyle=g;cx.fillRect(-W,-H,3*W,3*H);
+ const hp=gr?H*.33:H*.185;pal(m[3].toUpperCase(),(gr?H*.125:H*.115)+(1-c)*30,hp,m[5],gr?W*.70:W-36,x);
+ const i=P[n];if(ok(i)){const h=R*i.height/i.width,z=mix(.72,1,c)+a*.03;cx.save();cx.translate(x+mx*14,y+my*10+Math.sin(t*.9+n)*4+(1-c)*R*.5);cx.rotate((1-c)*-.5+(a-.5)*.05);cx.scale(z,z);cx.drawImage(i,-R/2,-h/2,R,h);cx.restore()}
+ if(ok(ha)){const q=1-(1-fx(a,.12,.5))**3,L=R*(gr?.92:.86);cx.save();cx.translate(x+R*mix(1.1,.27,q),y+R*mix(-.42,-.07,q)+Math.sin(t*1.3)*3);cx.rotate(-.27);const j=somb(ha,.35);cx.drawImage(j,-L*.12-L*j.m,-L*ha.height/ha.width/2-L*j.m,L*(1+2*j.m),L*j.height/ha.width);cx.restore()}
+ V[n].forEach(([k,vx,vy,s,r,z],j)=>{const im=S[k];if(!ok(im))return;if(gr)vy=vx<0?-.44+j*.14:Math.min(vy,.34);else vy=Math.min(vy,H<700?.56:.68);const l=R*s*(gr?.86:1),q=cl(c*1.3-j*.12);cx.save();cx.translate(x+vx*(gr?R*(vx<0?.80:.70):W*.5-l*.30)*mix(.3,1,q)+mx*26*z,y+vy*R*(gr?.62:.60)*mix(.3,1,q)+(.5-a)*R*(gr?.12:.34)*z+Math.sin(t*(.6+j*.13)+j*2)*8+my*18*z);cx.rotate(r+(a-.5)*1.2*(j%2?1:-1));cx.globalAlpha=q;cx.drawImage(im,-l/2,-l/2,l,l);cx.restore()})}
+// a sombra da faca e do hashi é pintada uma vez só, para a rolagem ficar leve
+const somb=(i,f)=>i.s??=(()=>{const c=document.createElement('canvas'),b=i.width*.05|0;c.width=i.width+2*b;c.height=i.height+2*b;c.m=b/i.width;const x=c.getContext('2d');x.shadowColor=`rgba(0,0,0,${f})`;x.shadowBlur=b*.6;x.shadowOffsetY=b*.55;x.drawImage(i,b,b);return c})();
+const ang=-.30;
+function lado(k,f){ // recorta uma metade da tela ao longo do corte
+ const L=Math.hypot(W,H);cx.save();cx.translate(W/2,H/2);cx.rotate(ang);cx.beginPath();k?cx.rect(-L,0,2*L,2*L):cx.rect(-L,-2*L,2*L,2*L);cx.rotate(-ang);cx.translate(-W/2,-H/2);cx.clip();f();cx.restore()}
+function corte(c,de,para){ // c de 0 a 1: a faca passa e a tela se abre
+ const L=Math.hypot(W,H),fz=fx(c,0,.46),ab=fx(c,.40,1)**2.2,nx=-Math.sin(ang),ny=Math.cos(ang);
+ if(ab>0)para();else{de()}
+ if(ab>0)for(const k of[0,1]){const s=k?1:-1,q=ab*L*.62*s;cx.save();cx.translate(nx*q+Math.cos(ang)*ab*70*s,ny*q);cx.translate(W/2,H/2);cx.rotate(ab*.10*s);cx.translate(-W/2,-H/2);if(ab<1)lado(k,de);cx.translate(W/2,H/2);cx.rotate(ang);cx.fillStyle='rgba(255,238,222,.9)';cx.fillRect(-L,k?0:-2.5,2*L,2.5);cx.restore()}
+ if(c<.62){cx.save();cx.translate(W/2,H/2);cx.rotate(ang);const l=Math.max(W*1.25,H*.8),px=mix(L*.62,-L*.62-l,fz);if(ab<=0){const x0=px+l*.05,g=cx.createLinearGradient(x0,0,L,0);g.addColorStop(0,'rgba(255,244,232,.95)');g.addColorStop(1,'rgba(255,244,232,.5)');cx.fillStyle=g;cx.fillRect(x0,-1.2,2*L,2.4)}
+  if(ok(fa)){const h=l*fa.height/fa.width;const j=somb(fa,.5);cx.drawImage(j,px-l*j.m,-h*.80-l*j.m,l*(1+2*j.m),l*j.height/fa.width)}cx.restore()}}
+function cena(t){ // devolve em que ponto da história a rolagem está
+ cx.setTransform(D,0,0,D,0,0);cx.globalAlpha=1;const p=sy,CI=PI-.62;let q=-1,c=0;
+ if(p<CI)abre(fx(p,.12,CI-.35),t);else{const u=(p-PI)/PM;q=Math.floor(u);if(p<PI){q=-1;c=fx(p,CI,PI)}else{const f=u-q;c=q<M.length-1?fx(f,.58,1):0}
+  const at=(n,f)=>()=>n<0?abre(1,t):mundo(n,f,t),f=q<0?0:cl(u-q);
+  c>0?corte(c,at(q,.16+f*.84),at(q+1,cl((c-.4)*.27))):mundo(Math.min(q,M.length-1),.16+f*.84,t)}
+ const vis=q<0?(c>.45?0:-1):c>.45?q+1:q;textos(p,vis,c,CI);return vis}
+let ult=-2;function mos(e,o){e.style.opacity=o;e.style.visibility=o>.02?'visible':'hidden'}
+function textos(p,v,c,CI){mos($('ini'),v<0?(1-fx(p,.12,.42))*cl(ent*2-1):0);const o=v<0?fx(p,1.15,1.5)*(1-fx(c,0,.25)):0;[0,1,2].forEach(k=>mos($('e'+k),cl(o*1.6-k*.3)));
+ [...$('mus').children].forEach((e,i)=>{const s=i==v?(c>0?(c>.45?fx(c,.72,1):1-fx(c,0,.2)):1):0;mos(e,s);e.style.transform=`translateY(${(1-s)*14}px)`});
+ if(v!=ult){ult=v;$('tr').style.opacity=v<0?0:1;$('ce').style.color=v<0?'':M[v][5];$('cab').style.color=v<0?'':M[v][5];[...$('tr').children].forEach((b,i)=>b.classList.toggle('o',i==v))}}
+function poe(){if(gr)[.26,.50,.72].forEach((y,i)=>{const e=$('e'+i).style;e.left='44px';e.top=y*100+'%';e.bottom=e.width=''});else[0,1,2].forEach(i=>{const e=$('e'+i).style,w=(W-36-16)/3;e.width=w+'px';e.left=18+i*(w+8)+'px';e.top='auto';e.bottom='calc(26px + env(safe-area-inset-bottom))'})}
+function laco(n){const t=(n-t0)/1e3;if(man==null){ent=matchMedia('(prefers-reduced-motion:reduce)').matches?1:ok(Q[0])?cl(ent+.012):0;const r=$('pal').getBoundingClientRect();if(r.bottom>0){alvo=cl(-r.top/(H||1),0,TOT-.45);sy+=(alvo-sy)*.22;if(Math.abs(alvo-sy)<.0005)sy=alvo;cena(t)}
+ const c=$('cab').style;if(r.bottom<40){const e=['bal','inf','car'].find(x=>{const b=$(x).getBoundingClientRect();return b.top<20&&b.bottom>50}),z={car:['#1b0f0b','#f6f0e6'],inf:['#1b0702','#ee4a1f']}[e]||['#f6f0e6','#140907'];[c.color,c.background]=z;ult=-2}else c.background=''}requestAnimationFrame(laco)}
+const vai=n=>scrollTo({top:$('pal').offsetTop+(PI+(n+.12)*PM)*H,behavior:'smooth'});
+// textos dos pratos, cardápio, reserva
+$('mus').innerHTML=M.map((m,i)=>`<div class="tx mu"><h2>${m[1]}</h2><p>${m[2]}</p><button class="bt c" data-a="${i}">Pôr no pedido</button></div>`).join('');$('tr').innerHTML=M.map((m,i)=>`<button data-v="${i}" aria-label="${m[1]}"><i></i></button>`).join('');
+$('lis').innerHTML=C.pratos.map((p,i)=>`<li class="it" data-n="${i}"><img src="i/${p[0]}.webp" alt="" loading="lazy" width="132"><div><h3>${p[1]}</h3><p>${p[2]}</p></div><button class="ad" data-a="${i}" aria-label="Pôr ${p[1]} no pedido">+</button></li>`).join('');$('gr').innerHTML=C.pratos.map((p,i)=>`<img src="i/${p[0]}.webp" alt="" class="${i?'':'o'}">`).join('');
+const olha=n=>{[...$('gr').children].forEach((e,i)=>e.classList.toggle('o',i==n));document.querySelectorAll('.it').forEach((e,i)=>e.classList.toggle('v',i==n))};olha(0);$('lis').addEventListener('pointerover',e=>{const l=e.target.closest('.it');if(l)olha(+l.dataset.n)});
+const pl=(n,a,b)=>n+' '+(n==1?a:b),tot=()=>Object.values(ped).reduce((a,b)=>a+b,0);
+function pinta(){const n=tot();$('sac').textContent=n?`Pedido: ${n}`:'Pedido';document.querySelectorAll('.it .ad').forEach((b,i)=>{b.textContent=ped[i]||'+';b.classList.toggle('o',!!ped[i])});document.querySelectorAll('.mu .bt').forEach((b,i)=>b.textContent=ped[i]?`No pedido: ${ped[i]}`:'Pôr no pedido');
+ $('ls').innerHTML=n?Object.entries(ped).filter(e=>e[1]).map(([i,q])=>`<div class="li"><b>${C.pratos[i][1]}</b><div><button data-m="${i}" aria-label="Tirar um">−</button><span>${q}</span><button data-a="${i}" aria-label="Pôr mais um">+</button></div></div>`).join(''):'<p style="margin-bottom:14px">Ainda está vazio. Escolha um prato e ele aparece aqui.</p>';$('fp').hidden=!n;if(!n)$('mm').textContent=''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-m],[data-v]');if(!b)return;const d=b.dataset;if(d.v!=null)return vai(+d.v);if(d.a!=null)ped[d.a]=(ped[d.a]||0)+1;else ped[d.m]=Math.max(0,ped[d.m]-1);pinta()});
+$('sac').onclick=()=>$('dl').showModal();$('fe').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target==$('dl'))$('dl').close()};
+const manda=(x,o)=>{if(C.whatsapp)open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(x)}`,'_blank','noopener');else o.textContent='Neste modelo, a mensagem não é enviada. Ela chegaria assim:\n\n'+x};
+$('fp').onsubmit=e=>{e.preventDefault();manda(`Oi! Aqui é ${$('nm').value.trim()}. Quero pedir:\n${Object.entries(ped).filter(e=>e[1]).map(([i,q])=>`• ${pl(q,'prato','pratos')} de ${C.pratos[i][1].toLowerCase()}`).join('\n')}\nEntrega em: ${$('ed').value.trim()}`,$('mm'))};
+const BN=[[.1064,.1436],[.1064,.2947],[.1064,.4457],[.1064,.5968],[.4149,.8936],[.5745,.8936],[.734,.8936],[.8936,.8936]];
+$('mp').insertAdjacentHTML('beforeend',BN.map((b,i)=>`<button type="button" class="lu" data-l="${i}" style="left:${b[0]*100}%;top:${b[1]*100}%" aria-pressed="false" aria-label="Lugar ${i+1}${C.ocupados.includes(i)?', ocupado':''}" ${C.ocupados.includes(i)?'disabled':''}>${i+1}</button>`).join(''));
+let dia=0,hor=2;const sem=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],dias=[];for(let k=0,d=new Date;dias.length<5;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k+1);if(x.getDay()!=C.fechado)dias.push(x)}
+const lis=()=>{const a=[...lug].sort((x,y)=>x-y).map(x=>x+1);return a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0]};
+function res(){$('di').innerHTML=dias.map((d,i)=>`<button type="button" data-d="${i}" class="${i==dia?'o':''}" aria-pressed="${i==dia}">${sem[d.getDay()].slice(0,3)} ${d.getDate()}</button>`).join('');$('ho').innerHTML=C.horas.map((h,i)=>`<button type="button" data-h="${i}" class="${i==hor?'o':''}" aria-pressed="${i==hor}">${h}</button>`).join('');
+ document.querySelectorAll('.lu').forEach((b,i)=>{b.classList.toggle('o',lug.has(i));b.setAttribute('aria-pressed',lug.has(i))});$('qm').textContent=lug.size?(lug.size>1?'Lugares ':'Lugar ')+lis():'Escolha um lugar'}
+$('bal').addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-d],[data-h]');if(!b)return;const d=b.dataset;if(d.l!=null)lug.has(+d.l)?lug.delete(+d.l):lug.add(+d.l);else if(d.d!=null)dia=+d.d;else hor=+d.h;res()});
+$('fr').onsubmit=e=>{e.preventDefault();if(!lug.size){$('mr').textContent='Toque em um banco livre para escolher o seu lugar.';return}const d=dias[dia];manda(`Oi! Aqui é ${$('nr').value.trim()}. Quero reservar ${lug.size>1?'os lugares':'o lugar'} ${lis()} no balcão, ${sem[d.getDay()]}, dia ${d.getDate()}/${d.getMonth()+1}, às ${C.horas[hor]}. Está livre?`,$('mr'))};
+$('en').textContent=C.endereco;$('hr').textContent=C.horario;$('fa').innerHTML=C.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&W){mx+=((e.clientX/W-.5)*2-mx)*.12;my+=((e.clientY/H-.5)*2-my)*.12}});
+// arrastar para o lado troca de prato
+let ax=0,ay=0;$('cv').addEventListener('pointerdown',e=>{ax=e.clientX;ay=e.clientY});$('cv').addEventListener('pointerup',e=>{const d=e.clientX-ax;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(e.clientY-ay)*1.4&&ult>=0)vai(cl(ult+(d<0?1:-1),0,M.length-1))});$('cv').addEventListener('pointercancel',()=>0);
+let lw=0;addEventListener('resize',()=>{if(innerWidth!=lw||gr){lw=innerWidth;mede();poe()}});lw=innerWidth;mede();poe();pinta();res();document.fonts.load('900 40px BS','KIRI');requestAnimationFrame(laco);
+// filmagem: posição da história e tempo escolhidos à mão
+window.filme=()=>{man=1;ent=1};window.quadro=(p,t=0,e=1)=>{sy=p;ent=e;cena(t)};window.G={ped,lug,pinta,res,vai,PI,PM,TOT};
+}</script></body></html>
